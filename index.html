@@ -2860,7 +2860,7 @@
   <!-- Google Firebase Cloud Auto-Save & Live Sync -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDLQLTj_1yg3OwrzQ-gXKF0W90Q-yAQdBY",
@@ -2875,38 +2875,143 @@
       const fbApp = initializeApp(firebaseConfig);
       const db = getFirestore(fbApp);
       const stateDocRef = doc(db, "roma_event_decor", "main_state");
+      const photosColRef = collection(db, "roma_event_decor_photos");
       const syncEl = document.getElementById("sync-status");
 
-      // Track local saves so we don't overwrite while typing
+      // In-memory cache of photo dataUrls fetched from individual Firestore documents
+      const photoDataCache = new Map();
       let isRemoteUpdate = false;
       const originalSaveState = window.saveState;
+
+      // Helper: build lightweight state (strips heavy base64 dataUrl from main_state)
+      function buildLightState(state) {
+        return {
+          ...state,
+          folders: (state.folders || []).map(f => ({
+            ...f,
+            photos: (f.photos || []).map(p => ({
+              id: p.id,
+              code: p.code,
+              price: p.price ?? "",
+              description: p.description ?? "",
+              dataUrl: "" // stored separately in roma_event_decor_photos/{p.id}
+            }))
+          }))
+        };
+      }
+
+      // Helper: re-attach cached photo dataUrls onto appState
+      function hydratePhotosFromCache() {
+        (appState.folders || []).forEach(f => {
+          (f.photos || []).forEach(p => {
+            if (photoDataCache.has(p.id)) {
+              p.dataUrl = photoDataCache.get(p.id);
+            }
+          });
+        });
+      }
+
+      // Track known cloud photo IDs so deleted photos are removed from Firestore
+      const syncedPhotoIds = new Set();
 
       window.saveState = function () {
         if (typeof originalSaveState === "function") originalSaveState();
         if (isRemoteUpdate) return;
         if (syncEl) {
+          syncEl.className = "text-[11px] text-amber-600 font-medium flex items-center gap-1";
           syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Saving to Cloud...`;
         }
-        setDoc(stateDocRef, {
-          stateJson: JSON.stringify(appState),
-          updatedAt: Date.now()
-        }).then(() => {
-          if (syncEl) {
-            syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Cloud Saved`;
-          }
-        }).catch((err) => {
-          console.error("Firebase save error:", err);
-          if (syncEl) {
-            syncEl.className = "text-[11px] text-rose-600 font-medium flex items-center gap-1";
-            syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Cloud Limit / Error`;
-          }
-          if (err && String(err.message || "").toLowerCase().includes("exceeds the maximum allowed size")) {
-            showToast("Cloud limit (1MB) full ho gayi! Kuch purani photos delete karein.", "error");
+
+        const currentPhotoIds = new Set();
+        const photoPromises = [];
+
+        (appState.folders || []).forEach(f => {
+          (f.photos || []).forEach(p => {
+            currentPhotoIds.add(p.id);
+            if (p.dataUrl && p.dataUrl.length > 0 && !syncedPhotoIds.has(p.id)) {
+              photoDataCache.set(p.id, p.dataUrl);
+              photoPromises.push(
+                setDoc(doc(db, "roma_event_decor_photos", p.id), {
+                  id: p.id,
+                  dataUrl: p.dataUrl,
+                  updatedAt: Date.now()
+                }).then(() => syncedPhotoIds.add(p.id))
+              );
+            }
+          });
+        });
+
+        // Delete removed photos from Firestore
+        syncedPhotoIds.forEach(oldId => {
+          if (!currentPhotoIds.has(oldId)) {
+            photoPromises.push(
+              deleteDoc(doc(db, "roma_event_decor_photos", oldId))
+                .then(() => {
+                  syncedPhotoIds.delete(oldId);
+                  photoDataCache.delete(oldId);
+                })
+                .catch(() => {})
+            );
           }
         });
+
+        const lightState = buildLightState(appState);
+
+        Promise.all(photoPromises)
+          .then(() => setDoc(stateDocRef, {
+            stateJson: JSON.stringify(lightState),
+            updatedAt: Date.now()
+          }))
+          .then(() => {
+            if (syncEl) {
+              syncEl.className = "text-[11px] text-emerald-600 font-medium flex items-center gap-1";
+              syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Cloud Saved`;
+            }
+          })
+          .catch((err) => {
+            console.error("Firebase save error:", err);
+            if (syncEl) {
+              syncEl.className = "text-[11px] text-rose-600 font-medium flex items-center gap-1";
+              syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Cloud Error`;
+            }
+            showToast("Cloud save error! Internet ya Firestore Rules check karein.", "error");
+          });
       };
 
-      // Listen for live updates from other devices (phone/laptop)
+      // Listen for live photo documents from Firestore
+      onSnapshot(photosColRef, (snapshot) => {
+        let changed = false;
+        snapshot.docChanges().forEach((change) => {
+          const data = change.doc.data();
+          if (change.type === "added" || change.type === "modified") {
+            if (data && data.id && data.dataUrl) {
+              photoDataCache.set(data.id, data.dataUrl);
+              syncedPhotoIds.add(data.id);
+              changed = true;
+            }
+          } else if (change.type === "removed") {
+            photoDataCache.delete(change.doc.id);
+            syncedPhotoIds.delete(change.doc.id);
+            changed = true;
+          }
+        });
+        if (changed) {
+          isRemoteUpdate = true;
+          hydratePhotosFromCache();
+          if (typeof originalSaveState === "function") originalSaveState();
+          renderClientFolders();
+          renderAdminFolders();
+          if (activeFolderId && !document.getElementById("admin-photos-view").classList.contains("hidden")) {
+            renderAdminPhotos();
+          }
+          if (activeFolderId && !document.getElementById("client-photos-view").classList.contains("hidden")) {
+            clientOpenFolder(activeFolderId);
+          }
+          isRemoteUpdate = false;
+        }
+      }, (err) => console.error("Firebase photos sync error:", err));
+
+      // Listen for live main_state updates from other devices (phone/laptop)
       onSnapshot(stateDocRef, (snap) => {
         if (snap.exists() && snap.data().stateJson) {
           try {
@@ -2920,9 +3025,13 @@
               if (appState.clients.length > 0 && !activeClientId) {
                 activeClientId = appState.clients[0].id;
               }
+              hydratePhotosFromCache();
               if (typeof originalSaveState === "function") originalSaveState();
               renderClientFolders();
               renderAdminFolders();
+              if (activeFolderId && !document.getElementById("admin-photos-view").classList.contains("hidden")) {
+                renderAdminPhotos();
+              }
               renderClientsTable();
               renderSpreadsheet();
               checkUpcomingReminders(false);
