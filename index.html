@@ -1482,7 +1482,7 @@
       files.forEach(file => {
         const reader = new FileReader();
         reader.onload = async (ev) => {
-          const compressedUrl = await compressImageDataUrl(ev.target.result, 1024, 0.72);
+          const compressedUrl = await compressImageDataUrl(ev.target.result, 720, 0.65);
           const code = formatCode(appState.nextPhotoIndex++);
           folder.photos.push({
             id: "ph_" + Date.now() + "_" + Math.floor(Math.random() * 10000),
@@ -2897,7 +2897,11 @@
         }).catch((err) => {
           console.error("Firebase save error:", err);
           if (syncEl) {
-            syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Local Only`;
+            syncEl.className = "text-[11px] text-rose-600 font-medium flex items-center gap-1";
+            syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Cloud Limit / Error`;
+          }
+          if (err && String(err.message || "").toLowerCase().includes("exceeds the maximum allowed size")) {
+            showToast("Cloud limit (1MB) full ho gayi! Kuch purani photos delete karein.", "error");
           }
         });
       };
