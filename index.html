@@ -1481,15 +1481,15 @@
       let loaded = 0;
       files.forEach(file => {
         const reader = new FileReader();
-        reader.onload = (ev) => {
-          const originalDataUrl = ev.target.result;
+        reader.onload = async (ev) => {
+          const compressedUrl = await compressImageDataUrl(ev.target.result, 1024, 0.72);
           const code = formatCode(appState.nextPhotoIndex++);
           folder.photos.push({
             id: "ph_" + Date.now() + "_" + Math.floor(Math.random() * 10000),
             code,
             price: "",
             description: "",
-            dataUrl: originalDataUrl
+            dataUrl: compressedUrl
           });
           loaded++;
           if (loaded === files.length) {
