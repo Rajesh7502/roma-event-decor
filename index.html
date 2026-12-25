@@ -230,8 +230,8 @@
               <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-gold-500/15 text-gold-700 border border-gold-400/30">
                 <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Admin Panel
               </span>
-              <span id="sync-status" class="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Auto-Saved
+              <span id="sync-status" class="text-[11px] text-amber-600 font-medium flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Connecting Cloud...
               </span>
             </div>
             <h2 class="font-serif-luxury text-xl sm:text-2xl font-bold text-charcoal-900 mt-1">Manage Decor & Clients</h2>
@@ -2924,6 +2924,7 @@
               checkUpcomingReminders(false);
               isRemoteUpdate = false;
               if (syncEl) {
+                syncEl.className = "text-[11px] text-emerald-600 font-medium flex items-center gap-1";
                 syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Cloud Synced`;
               }
             }
@@ -2931,9 +2932,18 @@
             isRemoteUpdate = false;
             console.error("Cloud parse error:", e);
           }
+        } else {
+          if (syncEl) {
+            syncEl.className = "text-[11px] text-emerald-600 font-medium flex items-center gap-1";
+            syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Cloud Connected`;
+          }
         }
       }, (err) => {
         console.error("Firebase sync error:", err);
+        if (syncEl) {
+          syncEl.className = "text-[11px] text-rose-600 font-medium flex items-center gap-1";
+          syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Cloud Error`;
+        }
       });
     } catch (e) {
       console.error("Firebase init error:", e);
