@@ -1,0 +1,2943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roma Event Decor — Wedding Decoration</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- jsPDF & AutoTable for PDF Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: {
+              50: '#FFFDF9',
+              100: '#FAF5EB',
+              200: '#F2E7D3',
+              300: '#E5D3B3',
+            },
+            maroon: {
+              700: '#5A1B1D',
+              800: '#421214',
+              900: '#2E0B0C',
+            },
+            gold: {
+              400: '#D4AF37',
+              500: '#C59B27',
+              600: '#A67C18',
+              700: '#825F10',
+            },
+            charcoal: {
+              700: '#3D3730',
+              800: '#2A2520',
+              900: '#1C1917',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFDF9;
+      color: #2A2520;
+      font-family: 'Inter', sans-serif;
+    }
+    .font-serif-luxury {
+      font-family: 'Playfair Display', serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF5EB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4AF37;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A67C18;
+    }
+    .sheet-cell:focus {
+      outline: 2px solid #C59B27;
+      outline-offset: -2px;
+      background-color: #FFFDF9;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-ivory-50 text-charcoal-800 antialiased">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-maroon-900/95 backdrop-blur-md border-b border-gold-500/30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="handleBrandClick()">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-gold-400/70 shadow-md bg-maroon-800 shrink-0">
+            <img id="brand-logo-header" src="" alt="Roma Event Decor Logo"
+              class="brand-logo-img w-full h-full object-cover hidden" />
+            <div class="brand-logo-svg w-full h-full">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" class="w-full h-full block">
+                <defs>
+                  <radialGradient id="maroonBgH" cx="50%" cy="45%" r="65%">
+                    <stop offset="0%" stop-color="#5A1B1D"/>
+                    <stop offset="55%" stop-color="#3b0d11"/>
+                    <stop offset="100%" stop-color="#210508"/>
+                  </radialGradient>
+                  <linearGradient id="goldGradH" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FCE79C"/>
+                    <stop offset="35%" stop-color="#D4AF37"/>
+                    <stop offset="70%" stop-color="#C59B27"/>
+                    <stop offset="100%" stop-color="#8A6412"/>
+                  </linearGradient>
+                  <linearGradient id="goldHorizH" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#8A6412" stop-opacity="0"/>
+                    <stop offset="20%" stop-color="#D4AF37"/>
+                    <stop offset="50%" stop-color="#FCE79C"/>
+                    <stop offset="80%" stop-color="#D4AF37"/>
+                    <stop offset="100%" stop-color="#8A6412" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="400" fill="url(#maroonBgH)"/>
+                <rect x="14" y="14" width="372" height="372" rx="22" fill="none" stroke="url(#goldGradH)" stroke-width="2" opacity="0.45"/>
+                <path d="M150 132 L138 92 L173 114 L200 72 L227 114 L262 92 L250 132 Z" fill="url(#goldGradH)" stroke="#6B4D0B" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="138" cy="89" r="4.5" fill="#FCE79C"/>
+                <circle cx="200" cy="68" r="5.5" fill="#FCE79C"/>
+                <circle cx="262" cy="89" r="4.5" fill="#FCE79C"/>
+                <path d="M148 136 Q200 128 252 136 L248 145 Q200 137 152 145 Z" fill="url(#goldGradH)"/>
+                <path d="M152 195 C120 190 105 160 126 140 C138 128 152 138 146 150 C142 158 132 154 134 146" fill="none" stroke="url(#goldGradH)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M158 214 C122 222 86 218 68 192 C88 198 112 200 135 190 C118 206 102 222 72 226 C110 232 145 228 178 216 Z" fill="url(#goldGradH)"/>
+                <path d="M138 228 C110 234 80 232 52 224" fill="none" stroke="url(#goldGradH)" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M248 195 C280 190 295 160 274 140 C262 128 248 138 254 150 C258 158 268 154 266 146" fill="none" stroke="url(#goldGradH)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M242 214 C278 222 314 218 332 192 C312 198 288 200 265 190 C282 206 298 222 328 226 C290 232 255 228 222 216 Z" fill="url(#goldGradH)"/>
+                <path d="M262 228 C290 234 320 232 348 224" fill="none" stroke="url(#goldGradH)" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="200" cy="186" r="46" fill="#3b0d11" stroke="url(#goldGradH)" stroke-width="4.5"/>
+                <circle cx="200" cy="186" r="39" fill="none" stroke="#FCE79C" stroke-width="1" opacity="0.7"/>
+                <text x="200" y="205" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="bold" fill="url(#goldGradH)" text-anchor="middle">R</text>
+                <circle cx="200" cy="236" r="5" fill="url(#goldGradH)"/>
+                <rect x="28" y="246" width="344" height="2" fill="url(#goldHorizH)"/>
+                <text x="200" y="286" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="bold" letter-spacing="2.2" fill="url(#goldGradH)" text-anchor="middle">ROMA EVENT DECOR</text>
+                <rect x="48" y="303" width="304" height="1.8" fill="url(#goldHorizH)"/>
+                <path d="M165 316 Q182 326 200 312 Q218 326 235 316" fill="none" stroke="url(#goldGradH)" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="200" cy="322" r="3" fill="#FCE79C"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h1 class="font-serif-luxury text-lg sm:text-2xl font-bold tracking-tight text-ivory-50 leading-none">
+              Roma Event Decor
+            </h1>
+            <p class="text-[10px] sm:text-xs text-gold-400 font-medium tracking-wider uppercase mt-0.5">
+              Wedding Decoration
+            </p>
+          </div>
+        </div>
+
+        <!-- Mode Indicator & Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="btn-admin-login" onclick="openPasswordModal()"
+            class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-gold-500 to-gold-600 text-maroon-900 hover:from-gold-400 hover:to-gold-500 transition-all shadow-sm active:scale-95">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            <span>Admin Login</span>
+          </button>
+
+          <button id="btn-admin-logout" onclick="switchToClientMode()"
+            class="hidden inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-maroon-800 text-ivory-50 border border-gold-400/50 hover:bg-maroon-700 transition-all shadow-sm active:scale-95">
+            <i data-lucide="eye" class="w-4 h-4 text-gold-400"></i>
+            <span class="hidden sm:inline">Client View</span>
+            <span class="sm:hidden">Exit</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== CLIENT MODE ==================== -->
+    <section id="client-mode-section" class="fade-in">
+      <!-- Client Folders Grid View -->
+      <div id="client-folders-view">
+        <div class="text-center max-w-2xl mx-auto mb-8 px-2 fade-in">
+          <p class="font-serif-luxury italic text-lg sm:text-2xl text-maroon-900 font-medium leading-relaxed">
+            “Aapke Sapnon Ki Shaadi, Hamari Royal Sajaavat.”
+          </p>
+          <p class="text-xs sm:text-sm text-charcoal-700/80 mt-1.5 tracking-wide">
+            Turning your special moments into timeless memories with elegance &amp; grace.
+          </p>
+          <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mt-3"></div>
+        </div>
+
+        <div class="flex items-center justify-between mb-5">
+          <h3 class="font-serif-luxury text-xl sm:text-2xl font-semibold text-charcoal-900">Our Decoration Collections</h3>
+          <span id="client-folder-count" class="text-xs sm:text-sm font-medium text-charcoal-700 bg-ivory-100 px-3 py-1 rounded-full border border-ivory-200">0 Folders</span>
+        </div>
+        <div id="client-folders-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+      </div>
+
+      <!-- Client Inside Folder Photos View -->
+      <div id="client-photos-view" class="hidden fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="flex items-center gap-3">
+            <button onclick="clientBackToFolders()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-ivory-200 hover:border-gold-400 text-sm font-medium text-charcoal-800 shadow-sm transition-all">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              Back
+            </button>
+            <div>
+              <h2 id="client-current-folder-name" class="font-serif-luxury text-xl sm:text-2xl font-bold text-charcoal-900 leading-tight">Folder</h2>
+              <p id="client-current-folder-count" class="text-xs text-charcoal-700">0 Photos</p>
+            </div>
+          </div>
+        </div>
+        <div id="client-photos-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN MODE ==================== -->
+    <section id="admin-mode-section" class="hidden fade-in">
+      <!-- Admin Header & Tabs -->
+      <div class="bg-white rounded-2xl border border-ivory-200 p-4 sm:p-5 mb-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-gold-500/15 text-gold-700 border border-gold-400/30">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Admin Panel
+              </span>
+              <span id="sync-status" class="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Auto-Saved
+              </span>
+            </div>
+            <h2 class="font-serif-luxury text-xl sm:text-2xl font-bold text-charcoal-900 mt-1">Manage Decor & Clients</h2>
+          </div>
+
+          <!-- Tab Buttons & Logo Controls -->
+          <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto w-full sm:w-auto">
+            <div class="flex items-center gap-1.5">
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-maroon-900 hover:bg-maroon-800 text-gold-400 border border-gold-400/40 shadow-sm transition-all active:scale-95" title="Upload your exact logo image">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                <span>Upload / Change Logo</span>
+                <input id="logo-upload-input" type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+              </label>
+              <button type="button" id="btn-reset-logo" onclick="handleResetLogo()" class="hidden inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-ivory-100 hover:bg-rose-50 hover:text-rose-700 text-charcoal-700 border border-ivory-200 transition-all" title="Reset to default royal SVG logo">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">Reset Default Logo</span>
+              </button>
+              <button type="button" onclick="exportBackupJSON()" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all active:scale-95" title="Download full data backup (.json)">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">Backup</span>
+              </button>
+              <label class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-ivory-100 hover:bg-ivory-200 text-maroon-900 border border-ivory-300 shadow-sm transition-all active:scale-95" title="Restore data from backup (.json)">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">Restore</span>
+                <input type="file" accept=".json,application/json" class="hidden" onchange="importBackupJSON(event)" />
+              </label>
+            </div>
+
+            <div class="flex bg-ivory-100 p-1 rounded-xl border border-ivory-200 flex-1 sm:flex-none">
+              <button id="tab-btn-files" onclick="switchAdminTab('files')"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-charcoal-900 shadow-sm">
+                <i data-lucide="folder-kanban" class="w-4 h-4 text-gold-600"></i>
+                File Manager
+              </button>
+              <button id="tab-btn-clients" onclick="switchAdminTab('clients')"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-charcoal-700 hover:text-charcoal-900">
+                <i data-lucide="users" class="w-4 h-4 text-gold-600"></i>
+                Client Manage
+              </button>
+              <button id="tab-btn-dates" onclick="switchAdminTab('dates')"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-charcoal-700 hover:text-charcoal-900">
+                <i data-lucide="calendar-check-2" class="w-4 h-4 text-gold-600"></i>
+                Working Dates
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-Day Advance Work Reminder Banner -->
+      <div id="admin-reminder-banner" class="hidden mb-6 rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 via-ivory-50 to-amber-50 p-4 shadow-sm fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <i data-lucide="bell-ring" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-maroon-900 flex items-center gap-2">
+                Upcoming Work Reminder (Next 2 Days)
+                <span id="reminder-count-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-rose-600 text-white font-bold">0</span>
+              </h4>
+              <p id="reminder-summary-text" class="text-xs text-charcoal-800 mt-0.5 leading-relaxed"></p>
+            </div>
+          </div>
+          <button type="button" onclick="openWorkingDatesFromReminder()" class="self-start sm:self-center inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-maroon-900 hover:bg-maroon-800 text-gold-400 text-xs font-semibold shadow-sm whitespace-nowrap">
+            <i data-lucide="calendar-check-2" class="w-3.5 h-3.5"></i> View Schedule
+          </button>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 1: FILE MANAGER -->
+      <div id="admin-tab-files" class="fade-in space-y-6">
+        <div id="admin-folders-view" class="space-y-5">
+          <div class="bg-white rounded-2xl border border-ivory-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <form onsubmit="handleCreateFolder(event)" class="flex flex-1 flex-wrap sm:flex-nowrap items-center gap-2.5">
+              <input id="new-folder-name" type="text" required placeholder="New folder name (e.g., Stage Decor, Haldi)..."
+                class="flex-1 min-w-[200px] px-3.5 py-2.5 rounded-xl border border-ivory-300 bg-ivory-50 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400" />
+              <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white text-xs sm:text-sm font-semibold shadow-sm whitespace-nowrap">
+                <i data-lucide="folder-plus" class="w-4 h-4"></i>
+                Create Folder
+              </button>
+            </form>
+            <span id="next-code-preview" class="text-xs font-mono font-bold px-3 py-1.5 rounded-full bg-maroon-900 text-gold-400 self-start sm:self-auto">Next Code: code-RD001</span>
+          </div>
+
+          <div id="admin-folders-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+        <div id="admin-photos-view" class="hidden space-y-5">
+          <div class="bg-white rounded-2xl border border-ivory-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="adminBackToFolders()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ivory-100 hover:bg-ivory-200 text-xs sm:text-sm font-semibold text-charcoal-800 border border-ivory-200">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+              </button>
+              <div>
+                <h3 id="admin-current-folder-name" class="font-serif-luxury text-lg sm:text-xl font-bold text-maroon-900 leading-tight">Folder</h3>
+                <p id="admin-current-folder-count" class="text-xs text-charcoal-700">0 Photos</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="admin-next-code-badge" class="text-xs font-mono font-bold px-3 py-1.5 rounded-full bg-ivory-100 text-maroon-900 border border-ivory-300">Next: code-RD001</span>
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white text-xs sm:text-sm font-semibold shadow-sm">
+                <i data-lucide="upload" class="w-4 h-4"></i> Upload Photos
+                <input type="file" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event)" />
+              </label>
+            </div>
+          </div>
+
+          <div id="admin-photos-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 2: CLIENT MANAGER -->
+      <div id="admin-tab-clients" class="hidden fade-in space-y-6">
+        <div class="bg-white rounded-2xl border border-ivory-200 p-4 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-serif-luxury text-lg sm:text-xl font-bold text-charcoal-900 flex items-center gap-2">
+              <i data-lucide="user-plus" class="w-5 h-5 text-gold-600"></i>
+              Client Directory
+            </h3>
+            <span id="client-total-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-maroon-900 text-gold-400">0 Clients</span>
+          </div>
+
+          <form id="client-form" onsubmit="handleSaveClient(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 mb-5">
+            <input type="hidden" id="edit-client-id" />
+            <input id="client-name" type="text" required placeholder="Client Name *"
+              class="lg:col-span-3 px-3.5 py-2.5 rounded-xl border border-ivory-300 bg-ivory-50 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400" />
+            <input id="client-address" type="text" required placeholder="Address / Venue *"
+              class="lg:col-span-3 px-3.5 py-2.5 rounded-xl border border-ivory-300 bg-ivory-50 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400" />
+            <input id="client-phone" type="tel" required placeholder="Phone Number *"
+              class="lg:col-span-2 px-3.5 py-2.5 rounded-xl border border-ivory-300 bg-ivory-50 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400" />
+            <label class="lg:col-span-2 flex items-center gap-2 px-3 py-2 rounded-xl border border-ivory-200 bg-ivory-50 text-xs font-semibold text-charcoal-800 cursor-pointer">
+              <input id="client-whatsapp" type="checkbox" class="rounded text-gold-600 focus:ring-gold-400" />
+              WhatsApp No.
+            </label>
+            <div class="lg:col-span-2 flex items-center gap-2">
+              <button id="client-submit-btn" type="submit" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-maroon-900 hover:bg-maroon-800 text-ivory-50 text-xs sm:text-sm font-semibold shadow-sm">
+                <i data-lucide="save" class="w-4 h-4 text-gold-400"></i>
+                <span>Add Client</span>
+              </button>
+              <button id="client-cancel-edit" type="button" onclick="resetClientForm()" class="hidden px-3 py-2.5 rounded-xl bg-ivory-100 hover:bg-ivory-200 text-xs font-semibold text-charcoal-800">
+                Cancel
+              </button>
+            </div>
+          </form>
+
+          <!-- Search & Sort Controls -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
+            <div class="relative flex-1 max-w-md">
+              <i data-lucide="search" class="w-4 h-4 text-charcoal-700/60 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="client-search-input" type="text" placeholder="Search by name, bill no., phone or address..."
+                oninput="renderClientsTable()"
+                class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-ivory-300 bg-ivory-50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold-400" />
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="client-sort-select" class="text-xs font-semibold text-charcoal-700 whitespace-nowrap">Sort by:</label>
+              <select id="client-sort-select" onchange="setNetPayableSort(this.value)"
+                class="px-3 py-2 rounded-xl border border-ivory-300 bg-ivory-50 text-xs font-semibold text-maroon-900 focus:outline-none focus:ring-2 focus:ring-gold-400">
+                <option value="none">Default Order</option>
+                <option value="date_asc">Work Date: Serial (Old → New)</option>
+                <option value="date_desc">Work Date: Reverse (New → Old)</option>
+                <option value="desc">Net Payable: High to Low</option>
+                <option value="asc">Net Payable: Low to High</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-ivory-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead class="bg-ivory-100 border-b border-ivory-200 text-charcoal-700">
+                <tr>
+                  <th class="py-2.5 px-4 font-bold whitespace-nowrap">Bill No.</th>
+                  <th class="py-2.5 px-4 font-bold">Client Name</th>
+                  <th class="py-2.5 px-4 font-bold">Address</th>
+                  <th class="py-2.5 px-4 font-bold">Phone</th>
+                  <th class="py-2.5 px-4 font-bold">WhatsApp</th>
+                  <th onclick="toggleWorkDateSort()" class="py-2.5 px-4 font-bold cursor-pointer select-none hover:text-maroon-900 transition-colors whitespace-nowrap" title="Click to sort Work Date serially">
+                    <span class="inline-flex items-center gap-1">
+                      Work Date
+                      <span id="work-date-sort-icon" class="text-gold-600 text-[11px]">⇅</span>
+                    </span>
+                  </th>
+                  <th onclick="toggleNetPayableSort()" class="py-2.5 px-4 font-bold text-right cursor-pointer select-none hover:text-maroon-900 transition-colors" title="Click to sort High to Low / Low to High">
+                    <span class="inline-flex items-center justify-end gap-1">
+                      Net Payable
+                      <span id="net-payable-sort-icon" class="text-gold-600 text-[11px]">⇅</span>
+                    </span>
+                  </th>
+                  <th class="py-2.5 px-4 font-bold text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="clients-table-body" class="divide-y divide-ivory-100"></tbody>
+            </table>
+            <div id="clients-empty-state" class="text-center py-8 text-xs sm:text-sm text-charcoal-700/70">
+              Abhi koi client add nahi kiya gaya hai.
+            </div>
+          </div>
+
+          <!-- Client List Pagination (5 clients per page) -->
+          <div id="clients-pagination" class="hidden mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-charcoal-700"></div>
+        </div>
+
+        <!-- Excel-like Calculation Sheet -->
+        <div class="bg-white rounded-2xl border border-ivory-200 p-4 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="font-serif-luxury text-lg sm:text-xl font-bold text-charcoal-900 flex items-center gap-2">
+                <i data-lucide="sheet" class="w-5 h-5 text-gold-600"></i>
+                Calculation Sheet
+              </h3>
+              <span id="active-sheet-bill-badge" class="hidden text-xs font-mono font-bold px-3 py-1 rounded-full bg-maroon-900 text-gold-400"></span>
+              <span id="active-sheet-client-badge" class="hidden text-xs font-semibold px-3 py-1 rounded-full bg-gold-500/15 text-maroon-900 border border-gold-400/50"></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="sheetAddRow()" class="px-2.5 py-1.5 rounded-lg bg-ivory-100 hover:bg-ivory-200 text-xs font-semibold text-charcoal-800 border border-ivory-300">+ Row</button>
+              <button type="button" onclick="sheetRemoveRow()" class="px-2.5 py-1.5 rounded-lg bg-ivory-100 hover:bg-ivory-200 text-xs font-semibold text-charcoal-800 border border-ivory-300">- Row</button>
+              <button type="button" onclick="sheetAddCol()" class="px-2.5 py-1.5 rounded-lg bg-ivory-100 hover:bg-ivory-200 text-xs font-semibold text-charcoal-800 border border-ivory-300">+ Col</button>
+              <button type="button" onclick="sheetRemoveCol()" class="px-2.5 py-1.5 rounded-lg bg-ivory-100 hover:bg-ivory-200 text-xs font-semibold text-charcoal-800 border border-ivory-300">- Col</button>
+              <button type="button" onclick="sheetExportCSV()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-ivory-100 hover:bg-ivory-200 text-xs font-semibold text-maroon-900 border border-ivory-300">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> CSV
+              </button>
+              <button type="button" onclick="sheetExportPDF()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-maroon-900 hover:bg-maroon-800 text-gold-400 text-xs font-semibold">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Export PDF
+              </button>
+              <button type="button" onclick="sheetSendWhatsApp()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Send WhatsApp
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 mb-3 bg-ivory-50 border border-ivory-200 rounded-xl px-3 py-1.5">
+            <span id="formula-cell-ref" class="text-xs font-mono font-bold text-maroon-900 bg-ivory-200 px-2 py-1 rounded min-w-[44px] text-center">A1</span>
+            <span class="text-xs font-serif-luxury italic font-bold text-gold-600">fx</span>
+            <input id="formula-bar-input" type="text" placeholder="Type value or formula (e.g., =D2*E2)..."
+              oninput="handleFormulaBarInput(event)"
+              onkeydown="handleFormulaBarKeydown(event)"
+              class="flex-1 bg-transparent text-xs sm:text-sm font-mono text-charcoal-900 focus:outline-none" />
+          </div>
+
+          <div class="overflow-x-auto border border-ivory-300 rounded-xl shadow-inner bg-white">
+            <table id="spreadsheet-table" class="w-full border-collapse"></table>
+          </div>
+
+          <!-- Bill Summary Panel -->
+          <div class="mt-4 bg-ivory-50 border border-gold-400/40 rounded-2xl p-4 sm:p-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+              <div class="bg-white rounded-xl border border-ivory-200 px-3.5 py-2.5">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-charcoal-700/70">Total Amount</span>
+                <span id="summary-total-amount" class="block text-base sm:text-lg font-bold text-maroon-900 mt-0.5">₹0</span>
+              </div>
+
+              <div class="bg-white rounded-xl border border-ivory-200 px-3 py-2">
+                <div class="flex items-center justify-between mb-1">
+                  <label for="summary-discount-value" class="text-[10px] font-bold uppercase tracking-wider text-charcoal-700/70">Discount</label>
+                  <select id="summary-discount-type" onchange="onSummaryChange()"
+                    class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-ivory-100 border border-ivory-300 text-maroon-900 focus:outline-none">
+                    <option value="amount">₹ (Rs.)</option>
+                    <option value="percent">%</option>
+                  </select>
+                </div>
+                <input id="summary-discount-value" type="number" min="0" step="any" placeholder="0"
+                  oninput="onSummaryChange()"
+                  class="w-full text-sm font-bold text-charcoal-900 bg-transparent focus:outline-none" />
+              </div>
+
+              <div class="bg-white rounded-xl border border-ivory-200 px-3.5 py-2.5">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-charcoal-700/70">Net Payable</span>
+                <span id="summary-net-amount" class="block text-base sm:text-lg font-bold text-charcoal-900 mt-0.5">₹0</span>
+              </div>
+
+              <div class="bg-maroon-900 rounded-xl border border-gold-400/50 px-3.5 py-2.5">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-gold-400/90">Due Amount</span>
+                <span id="summary-due-amount" class="block text-base sm:text-lg font-bold text-ivory-50 mt-0.5">₹0</span>
+              </div>
+            </div>
+
+            <!-- Multiple Payments / Installments History -->
+            <div class="mt-4 pt-4 border-t border-gold-400/30">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-maroon-900 flex items-center gap-1.5">
+                  <i data-lucide="wallet" class="w-4 h-4 text-gold-600"></i>
+                  Payment History (Multi-Time Paid)
+                </h4>
+                <span id="summary-total-paid-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">Total Paid: ₹0</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-3">
+                <input id="payment-date-input" type="date"
+                  class="sm:col-span-3 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-gold-400" />
+                <input id="payment-amount-input" type="number" min="1" step="any" placeholder="Paid Amount (₹)"
+                  class="sm:col-span-3 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-gold-400" />
+                <input id="payment-note-input" type="text" placeholder="Note / Mode (e.g., UPI, Cash, 2nd Inst.)"
+                  class="sm:col-span-4 px-3 py-2 rounded-lg border border-ivory-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-gold-400" />
+                <button type="button" onclick="addPaymentEntry()"
+                  class="sm:col-span-2 inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition-all">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Paid
+                </button>
+              </div>
+
+              <div id="payment-history-list" class="space-y-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Custom Product Code Dropdown Menu for Column C -->
+          <div id="product-dropdown-menu" class="hidden fixed z-[80] bg-white border border-gold-400/70 rounded-xl shadow-xl max-h-60 overflow-y-auto min-w-[210px] py-1"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 3: WORKING DATES ANALYZER -->
+      <div id="admin-tab-dates" class="hidden fade-in space-y-6">
+        <div class="bg-white rounded-2xl border border-ivory-200 p-4 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="font-serif-luxury text-lg sm:text-xl font-bold text-charcoal-900 flex items-center gap-2">
+              <i data-lucide="calendar-check-2" class="w-5 h-5 text-gold-600"></i>
+              Working Dates Schedule
+            </h3>
+            <p class="text-xs text-charcoal-700 mt-1">
+              Sabhi clients ki Excel sheet (Column A: Date) se automatically filter ki gayi booking dates. Kisi bhi date par click karke us din ka kaam dekhein.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="working-dates-total-badge" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-maroon-900 text-gold-400">0 Booked Dates</span>
+            <button onclick="renderWorkingDatesTab()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ivory-100 hover:bg-ivory-200 text-xs font-semibold text-charcoal-800 border border-ivory-300 transition-all">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-ivory-200 p-4 sm:p-5 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-semibold text-sm text-charcoal-900 flex items-center gap-1.5">
+                <i data-lucide="list-filter" class="w-4 h-4 text-gold-600"></i>
+                Filtered Dates
+              </h4>
+              <input id="working-dates-filter-input" type="month" onchange="renderWorkingDatesTab()"
+                class="text-xs px-2.5 py-1 rounded-lg border border-ivory-300 bg-ivory-50 focus:outline-none focus:ring-2 focus:ring-gold-400" title="Filter by Month" />
+            </div>
+            <div id="working-dates-list" class="space-y-2 max-h-[480px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-ivory-200 p-4 sm:p-5 shadow-sm flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-ivory-200">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-gold-700">Selected Date Details</span>
+                <h4 id="selected-working-date-title" class="font-serif-luxury text-lg sm:text-xl font-bold text-maroon-900 mt-0.5">Koi date select karein</h4>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-add-calendar-alarm" onclick="downloadCalendarReminder(selectedWorkingDate)"
+                  class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-maroon-900 hover:bg-maroon-800 text-gold-400 text-xs font-semibold shadow-sm transition-all">
+                  <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i> Add to Calendar (2-Day Alarm)
+                </button>
+                <span id="selected-working-date-total" class="hidden text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200"></span>
+              </div>
+            </div>
+            <div id="selected-working-date-details" class="space-y-3 flex-1">
+              <div class="text-center py-12 text-sm text-charcoal-700/70">
+                Left list se kisi bhi date par click karein to us date ko kya kaam hai yahan show hoga.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-maroon-900 text-ivory-100 border-t border-gold-500/30 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="text-center md:text-left">
+          <h4 class="font-serif-luxury text-lg font-bold text-gold-400">Roma Event Decor</h4>
+          <p class="text-xs text-ivory-200/80 mt-1 flex flex-wrap items-center justify-center md:justify-start gap-1.5">
+            <span>Wedding Decoration</span>
+            <span>&bull;</span>
+            <span class="px-2 py-0.5 rounded-md bg-gold-500/20 text-gold-400 border border-gold-400/50 font-semibold tracking-wide">Prop. Rahul Kumar</span>
+            <span>&bull;</span>
+            <span>Kalinath Chowk, Gola</span>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs font-medium">
+          <a href="tel:8271097502" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-maroon-800 border border-gold-400/30 hover:bg-maroon-700 transition-colors">
+            <i data-lucide="phone" class="w-3.5 h-3.5 text-gold-400"></i> 8271097502
+          </a>
+          <a href="https://wa.me/916207872586" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-4 h-4 fill-current shrink-0" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.89 9.9zm5.42-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            6207872586
+          </a>
+          <a href="https://www.instagram.com/romaevent_decor/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 text-white hover:opacity-90 transition-opacity shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-4 h-4 fill-current shrink-0" aria-hidden="true">
+              <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.25-2.9a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z"/>
+            </svg>
+            @romaevent_decor
+          </a>
+        </div>
+      </div>
+      <div class="border-t border-gold-500/20 mt-4 pt-3 text-center text-[11px] text-ivory-200/60">
+        &copy; <span id="current-year"></span> Roma Event Decor. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin Password Modal -->
+  <div id="password-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gold-400/30 fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif-luxury text-xl font-bold text-maroon-900">Admin Login</h3>
+        <button onclick="closePasswordModal()" class="p-1 rounded-lg hover:bg-ivory-100 text-charcoal-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-charcoal-700 mb-1">Password</label>
+          <input id="admin-password-input" type="password" required placeholder="Enter admin password"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-gold-400 text-sm" />
+        </div>
+        <p id="password-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
+          Galat password! Kripya dobara koshish karein.
+        </p>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closePasswordModal()" class="px-4 py-2 rounded-xl bg-ivory-100 text-xs font-semibold text-charcoal-800">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white text-xs font-semibold shadow-sm">Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[75] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gold-400/30 fade-in">
+      <h3 id="confirm-modal-title" class="font-serif-luxury text-lg font-bold text-maroon-900 mb-2">Confirm</h3>
+      <p id="confirm-modal-message" class="text-sm text-charcoal-700 mb-5"></p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-ivory-100 text-xs font-semibold text-charcoal-800">Cancel</button>
+        <button type="button" id="confirm-modal-ok" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename Folder Modal -->
+  <div id="rename-folder-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gold-400/30 fade-in">
+      <h3 class="font-serif-luxury text-lg font-bold text-charcoal-900 mb-3">Rename Folder</h3>
+      <form onsubmit="confirmRenameFolder(event)" class="space-y-4">
+        <input type="hidden" id="rename-folder-id" />
+        <div>
+          <label class="block text-xs font-semibold text-charcoal-700 mb-1">Folder Name *</label>
+          <input id="rename-folder-input" type="text" required placeholder="e.g., Stage Decor"
+            class="w-full px-3.5 py-2 rounded-xl border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-gold-400 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeRenameFolderModal()" class="px-4 py-2 rounded-xl bg-ivory-100 text-xs font-semibold text-charcoal-800">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-white text-xs font-semibold">Save Name</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rename Photo Modal -->
+  <div id="rename-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gold-400/30 fade-in">
+      <h3 class="font-serif-luxury text-lg font-bold text-charcoal-900 mb-3">Edit Photo Details</h3>
+      <form onsubmit="confirmRenamePhoto(event)" class="space-y-3.5">
+        <input type="hidden" id="rename-photo-id" />
+        <div>
+          <label class="block text-xs font-semibold text-charcoal-700 mb-1">Photo Code *</label>
+          <input id="rename-photo-input" type="text" required placeholder="e.g., code-RD001"
+            class="w-full px-3.5 py-2 rounded-xl border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-gold-400 text-sm font-mono" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-charcoal-700 mb-1">Price (Rs.)</label>
+          <input id="rename-photo-price" type="number" min="0" step="any" placeholder="e.g., 15000"
+            class="w-full px-3.5 py-2 rounded-xl border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-gold-400 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-charcoal-700 mb-1">Description</label>
+          <textarea id="rename-photo-desc" rows="3" placeholder="e.g., Royal flower stage decoration with warm LED lights & drapes..."
+            class="w-full px-3.5 py-2 rounded-xl border border-ivory-300 focus:outline-none focus:ring-2 focus:ring-gold-400 text-sm resize-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeRenameModal()" class="px-4 py-2 rounded-xl bg-ivory-100 text-xs font-semibold text-charcoal-800">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-white text-xs font-semibold">Save Details</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Photo Info Modal -->
+  <div id="photo-info-modal" class="hidden fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-gold-400/40 fade-in">
+      <div class="bg-maroon-900 px-5 py-3.5 flex items-center justify-between border-b border-gold-500/30">
+        <div>
+          <h3 class="font-serif-luxury text-lg font-bold text-gold-400 leading-tight">Decoration Details</h3>
+          <p id="photo-info-code" class="text-xs font-mono text-ivory-100/90 mt-0.5"></p>
+        </div>
+        <button onclick="closePhotoInfoModal()" class="p-1.5 rounded-lg bg-maroon-800 hover:bg-maroon-700 text-ivory-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div id="photo-info-price-wrap" class="hidden flex items-center justify-between bg-ivory-50 border border-ivory-200 rounded-xl px-4 py-2.5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-charcoal-700">Price</span>
+          <span id="photo-info-price" class="text-base font-bold text-maroon-900"></span>
+        </div>
+        <div>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-charcoal-700/80 mb-1.5">Description</span>
+          <p id="photo-info-desc" class="text-sm text-charcoal-800 leading-relaxed whitespace-pre-line bg-ivory-50/70 border border-ivory-200 rounded-xl p-3.5 min-h-[70px]"></p>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="photo-info-download-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white text-xs font-semibold shadow-sm">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Download Image
+          </button>
+          <button type="button" onclick="closePhotoInfoModal()" class="px-4 py-2 rounded-xl bg-ivory-100 hover:bg-ivory-200 text-xs font-semibold text-charcoal-800">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-[60] w-screen h-[100dvh] bg-black flex items-center justify-center p-0 m-0 overflow-hidden">
+    <button onclick="closeLightbox()" class="absolute top-3 right-3 z-20 p-2.5 rounded-full bg-black/50 hover:bg-black/75 text-white backdrop-blur-sm">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <button onclick="lightboxPrev()" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/40 hover:bg-black/70 text-white backdrop-blur-sm">
+      <i data-lucide="chevron-left" class="w-7 h-7"></i>
+    </button>
+    <img id="lightbox-img" src="" alt="Decoration" class="w-full h-full object-contain object-center select-none" />
+    <div class="absolute bottom-3 inset-x-0 z-20 px-3 flex flex-wrap items-center justify-center gap-2 pointer-events-auto">
+      <div class="px-4 py-1.5 rounded-full bg-maroon-900/90 border border-gold-400/50 text-gold-400 font-mono font-bold text-sm sm:text-base tracking-wider shadow-lg backdrop-blur-sm" id="lightbox-code"></div>
+      <div id="lightbox-price" class="hidden px-3.5 py-1.5 rounded-full bg-ivory-50/95 text-maroon-900 font-bold text-xs sm:text-sm shadow-lg border border-gold-400/50"></div>
+      <button onclick="openCurrentLightboxInfo()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/60 hover:bg-black/80 text-white text-xs sm:text-sm font-semibold border border-white/25 backdrop-blur-sm transition-all">
+        <i data-lucide="info" class="w-4 h-4 text-gold-400"></i> Info
+      </button>
+      <button onclick="downloadCurrentLightboxPhoto()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold-500 hover:bg-gold-600 text-maroon-900 text-xs sm:text-sm font-bold shadow-lg transition-all">
+        <i data-lucide="download" class="w-4 h-4"></i> Download
+      </button>
+    </div>
+    <button onclick="lightboxNext()" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/40 hover:bg-black/70 text-white backdrop-blur-sm">
+      <i data-lucide="chevron-right" class="w-7 h-7"></i>
+    </button>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "roma_event_decor_state_v1";
+    const LOGO_STORAGE_KEY = "roma_event_decor_logo_v1";
+    const ADMIN_PASSWORD = "rahul#7502";
+
+    let appState = null;
+    let activeFolderId = null;
+    let activeClientId = null;
+    let selectedCellRef = "A1";
+    let lightboxIndex = 0;
+    let confirmCallback = null;
+    let selectedWorkingDate = null;
+    let isSelectingProduct = false;
+    let productDropdownActiveIndex = -1;
+    let productDropdownCurrentRef = null;
+    let productDropdownItems = [];
+    let productDropdownHideTimer = null;
+    let clientNetPayableSort = "none"; // "none" | "desc" | "asc"
+    let clientCurrentPage = 1;
+    const CLIENTS_PER_PAGE = 5;
+    function createDefaultClientSheet() {
+      return {
+        rows: 10,
+        cols: 7,
+        cells: {
+          A1: "Date",
+          B1: "Function Name",
+          C1: "Product",
+          D1: "Qty",
+          E1: "Price",
+          F1: "Total",
+          G1: "Remark"
+        }
+      };
+    }
+
+    function getDefaultState() {
+      return {
+        folders: [],
+        nextPhotoIndex: 1,
+        nextBillIndex: 1,
+        clients: [],
+        sheet: createDefaultClientSheet()
+      };
+    }
+
+    function formatBillNo(num) {
+      return `RED-${String(num).padStart(3, "0")}`;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        appState = raw ? JSON.parse(raw) : getDefaultState();
+        if (!Array.isArray(appState.folders)) appState.folders = [];
+        if (!Array.isArray(appState.clients)) appState.clients = [];
+        if (!appState.nextPhotoIndex) appState.nextPhotoIndex = 1;
+        if (!appState.nextBillIndex) appState.nextBillIndex = 1;
+        // Ensure existing clients have an auto-generated Bill No.
+        let billUpdated = false;
+        appState.clients.forEach(c => {
+          if (!c.billNo) {
+            c.billNo = formatBillNo(appState.nextBillIndex++);
+            billUpdated = true;
+          }
+        });
+        if (!appState.sheet) appState.sheet = createDefaultClientSheet();
+        if (appState.clients.length > 0 && !activeClientId) {
+          activeClientId = appState.clients[0].id;
+        }
+        if (billUpdated) saveState();
+      } catch {
+        appState = getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch {
+        showToast("Storage full! Kuch purani photos delete karein.", "error");
+      }
+    }
+
+    function exportBackupJSON() {
+      try {
+        const backupData = {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          logo: localStorage.getItem(LOGO_STORAGE_KEY) || "",
+          state: appState
+        };
+        const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `roma_event_decor_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Backup JSON download ho gaya!");
+      } catch {
+        showToast("Backup download karne mein error aaya.", "error");
+      }
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const restoredState = parsed.state || parsed;
+          if (!restoredState || typeof restoredState !== "object" || !Array.isArray(restoredState.folders) || !Array.isArray(restoredState.clients)) {
+            showToast("Galat backup file! Sahi .json file chunein.", "error");
+            return;
+          }
+          appState = restoredState;
+          if (!appState.nextPhotoIndex) appState.nextPhotoIndex = 1;
+          if (!appState.nextBillIndex) appState.nextBillIndex = 1;
+          if (!appState.sheet) appState.sheet = createDefaultClientSheet();
+          activeClientId = appState.clients.length > 0 ? appState.clients[0].id : null;
+          if (parsed.logo) {
+            localStorage.setItem(LOGO_STORAGE_KEY, parsed.logo);
+            applyBrandLogo();
+          }
+          saveState();
+          renderClientFolders();
+          renderAdminFolders();
+          renderClientsTable();
+          renderSpreadsheet();
+          checkUpcomingReminders(false);
+          showToast("Backup successfully restore ho gaya!");
+        } catch {
+          showToast("Backup file read karne mein error aaya.", "error");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    function formatCode(num) {
+      return `code-RD${String(num).padStart(3, "0")}`;
+    }
+
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const el = document.createElement("div");
+      const bg = type === "error" ? "bg-rose-600" : type === "info" ? "bg-maroon-900 border border-gold-400/50" : "bg-emerald-600";
+      el.className = `${bg} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium fade-in pointer-events-auto`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => { el.remove(); }, 3200);
+    }
+
+    function openConfirmModal(title, message, onOk) {
+      document.getElementById("confirm-modal-title").textContent = title;
+      document.getElementById("confirm-modal-message").textContent = message;
+      confirmCallback = onOk;
+      document.getElementById("confirm-modal-ok").onclick = () => {
+        const cb = confirmCallback;
+        closeConfirmModal();
+        if (cb) cb();
+      };
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirm-modal").classList.add("hidden");
+      confirmCallback = null;
+    }
+
+    function applyBrandLogo() {
+      const saved = localStorage.getItem(LOGO_STORAGE_KEY);
+      const imgs = document.querySelectorAll(".brand-logo-img");
+      const svgs = document.querySelectorAll(".brand-logo-svg");
+      const resetBtn = document.getElementById("btn-reset-logo");
+      if (saved) {
+        imgs.forEach(img => { img.src = saved; img.classList.remove("hidden"); });
+        svgs.forEach(svg => svg.classList.add("hidden"));
+        if (resetBtn) resetBtn.classList.remove("hidden");
+      } else {
+        imgs.forEach(img => img.classList.add("hidden"));
+        svgs.forEach(svg => svg.classList.remove("hidden"));
+        if (resetBtn) resetBtn.classList.add("hidden");
+      }
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        const compressed = await compressImageDataUrl(ev.target.result, 512, 0.85);
+        localStorage.setItem(LOGO_STORAGE_KEY, compressed);
+        applyBrandLogo();
+        showToast("Brand logo updated!");
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    }
+
+    function handleResetLogo() {
+      localStorage.removeItem(LOGO_STORAGE_KEY);
+      applyBrandLogo();
+      showToast("Logo reset to default!", "info");
+    }
+
+    function handleBrandClick() {
+      if (!document.getElementById("admin-mode-section").classList.contains("hidden")) {
+        switchAdminTab("files");
+        adminBackToFolders();
+      } else {
+        clientBackToFolders();
+      }
+    }
+
+    function openPasswordModal() {
+      document.getElementById("password-error").classList.add("hidden");
+      document.getElementById("admin-password-input").value = "";
+      document.getElementById("password-modal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("admin-password-input").focus(), 50);
+    }
+
+    function closePasswordModal() {
+      document.getElementById("password-modal").classList.add("hidden");
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const val = document.getElementById("admin-password-input").value.trim().toLowerCase();
+      if (val === ADMIN_PASSWORD.toLowerCase()) {
+        closePasswordModal();
+        switchToAdminMode();
+        showToast("Welcome to Admin Panel!");
+      } else {
+        document.getElementById("password-error").classList.remove("hidden");
+      }
+    }
+
+    function switchToAdminMode() {
+      document.getElementById("client-mode-section").classList.add("hidden");
+      document.getElementById("admin-mode-section").classList.remove("hidden");
+      document.getElementById("btn-admin-login").classList.add("hidden");
+      document.getElementById("btn-admin-logout").classList.remove("hidden");
+      renderAdminFolders();
+      renderClientsTable();
+      renderSpreadsheet();
+      checkUpcomingReminders(true);
+      lucide.createIcons();
+    }
+
+    function switchToClientMode() {
+      document.getElementById("admin-mode-section").classList.add("hidden");
+      document.getElementById("client-mode-section").classList.remove("hidden");
+      document.getElementById("btn-admin-logout").classList.add("hidden");
+      document.getElementById("btn-admin-login").classList.remove("hidden");
+      clientBackToFolders();
+      lucide.createIcons();
+    }
+
+    function switchAdminTab(tab) {
+      const filesBtn = document.getElementById("tab-btn-files");
+      const clientsBtn = document.getElementById("tab-btn-clients");
+      const datesBtn = document.getElementById("tab-btn-dates");
+      const filesTab = document.getElementById("admin-tab-files");
+      const clientsTab = document.getElementById("admin-tab-clients");
+      const datesTab = document.getElementById("admin-tab-dates");
+
+      const activeClass = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-charcoal-900 shadow-sm";
+      const inactiveClass = "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-charcoal-700 hover:text-charcoal-900";
+
+      filesTab.classList.add("hidden");
+      clientsTab.classList.add("hidden");
+      if (datesTab) datesTab.classList.add("hidden");
+
+      filesBtn.className = inactiveClass;
+      clientsBtn.className = inactiveClass;
+      if (datesBtn) datesBtn.className = inactiveClass;
+
+      if (tab === "files") {
+        filesTab.classList.remove("hidden");
+        filesBtn.className = activeClass;
+        renderAdminFolders();
+      } else if (tab === "clients") {
+        clientsTab.classList.remove("hidden");
+        clientsBtn.className = activeClass;
+        renderClientsTable();
+        renderSpreadsheet();
+      } else if (tab === "dates") {
+        if (datesTab) datesTab.classList.remove("hidden");
+        if (datesBtn) datesBtn.className = activeClass;
+        renderWorkingDatesTab();
+      }
+      checkUpcomingReminders(false);
+      lucide.createIcons();
+    }
+
+    // ==================== CLIENT MODE GALLERY ====================
+    function renderClientFolders() {
+      const grid = document.getElementById("client-folders-grid");
+      const countEl = document.getElementById("client-folder-count");
+      if (!grid) return;
+      if (countEl) {
+        countEl.textContent = `${appState.folders.length} Folder${appState.folders.length === 1 ? "" : "s"}`;
+      }
+      if (appState.folders.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-16 bg-white rounded-2xl border border-ivory-200 flex flex-col items-center justify-center gap-2 text-charcoal-700">
+          <i data-lucide="image" class="w-10 h-10 text-gold-400/70"></i>
+          <span class="text-sm font-medium">Empty Folder</span>
+        </div>`;
+        lucide.createIcons();
+        return;
+      }
+      grid.innerHTML = appState.folders.map(f => {
+        const thumb = f.photos?.[0]?.dataUrl || "";
+        return `
+        <div onclick="clientOpenFolder('${f.id}')" class="group cursor-pointer bg-white rounded-2xl border border-ivory-200 overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+          <div class="aspect-[4/3] bg-ivory-100 overflow-hidden flex items-center justify-center relative">
+            ${thumb
+              ? `<img src="${thumb}" alt="${escapeHtml(f.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />`
+              : `<i data-lucide="folder" class="w-12 h-12 text-gold-400/60"></i>`}
+          </div>
+          <div class="p-4 flex items-center justify-between bg-ivory-50 border-t border-ivory-200">
+            <h4 class="font-serif-luxury font-bold text-base text-maroon-900 truncate">${escapeHtml(f.name)}</h4>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-maroon-900 text-gold-400 shrink-0">${f.photos.length} Photo${f.photos.length === 1 ? "" : "s"}</span>
+          </div>
+        </div>`;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    function clientOpenFolder(folderId) {
+      activeFolderId = folderId;
+      const folder = appState.folders.find(f => f.id === folderId);
+      if (!folder) return;
+      document.getElementById("client-folders-view").classList.add("hidden");
+      document.getElementById("client-photos-view").classList.remove("hidden");
+      document.getElementById("client-current-folder-name").textContent = folder.name;
+      document.getElementById("client-current-folder-count").textContent = `${folder.photos.length} Photo${folder.photos.length === 1 ? "" : "s"}`;
+      const grid = document.getElementById("client-photos-grid");
+      if (folder.photos.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-charcoal-700">Empty Folder</div>`;
+        return;
+      }
+      grid.innerHTML = folder.photos.map((p, idx) => {
+        const hasPrice = p.price !== undefined && p.price !== null && String(p.price).trim() !== "";
+        const priceLabel = hasPrice ? `₹${Number(p.price).toLocaleString("en-IN")}` : "";
+        return `
+        <div class="group bg-white rounded-2xl border border-ivory-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div onclick="openLightbox(${idx})" class="cursor-pointer aspect-square overflow-hidden bg-ivory-100">
+            <img src="${p.dataUrl}" alt="${escapeHtml(p.code)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-3 bg-maroon-900 text-center flex flex-col gap-1">
+            <span class="font-mono font-bold text-sm sm:text-base text-gold-400 tracking-wide">${escapeHtml(p.code)}</span>
+            ${hasPrice ? `<span class="text-sm sm:text-base font-bold text-ivory-50">${priceLabel}</span>` : `<span class="text-[11px] text-ivory-200/60">Price on request</span>`}
+          </div>
+          <div class="px-2.5 py-2 bg-ivory-50 border-t border-ivory-200 flex items-center justify-between gap-2">
+            <button type="button" onclick="openPhotoInfoModal('${p.id}')"
+              class="flex-1 inline-flex items-center justify-center py-1.5 px-3 rounded-lg bg-white hover:bg-ivory-100 text-maroon-900 border border-ivory-300 transition-all"
+              title="View Description" aria-label="Info">
+              <i data-lucide="info" class="w-4 h-4 text-gold-600"></i>
+            </button>
+            <button type="button" onclick="downloadWatermarkedPhoto('${p.id}')"
+              class="flex-1 inline-flex items-center justify-center py-1.5 px-3 rounded-lg bg-gold-500 hover:bg-gold-600 text-white shadow-sm transition-all"
+              title="Download with Watermark" aria-label="Download">
+              <i data-lucide="download" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>`;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    function clientBackToFolders() {
+      document.getElementById("client-photos-view").classList.add("hidden");
+      document.getElementById("client-folders-view").classList.remove("hidden");
+      renderClientFolders();
+    }
+
+    function openLightbox(idx) {
+      const folder = appState.folders.find(f => f.id === activeFolderId);
+      if (!folder || !folder.photos.length) return;
+      lightboxIndex = idx;
+      updateLightbox();
+      document.getElementById("lightbox-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function updateLightbox() {
+      const folder = appState.folders.find(f => f.id === activeFolderId);
+      if (!folder) return;
+      const p = folder.photos[lightboxIndex];
+      document.getElementById("lightbox-img").src = p.dataUrl;
+      document.getElementById("lightbox-code").textContent = p.code;
+      const priceEl = document.getElementById("lightbox-price");
+      if (priceEl) {
+        const hasPrice = p.price !== undefined && p.price !== null && String(p.price).trim() !== "";
+        if (hasPrice) {
+          priceEl.textContent = `₹${Number(p.price).toLocaleString("en-IN")}`;
+          priceEl.classList.remove("hidden");
+        } else {
+          priceEl.classList.add("hidden");
+        }
+      }
+    }
+
+    function openCurrentLightboxInfo() {
+      const folder = appState.folders.find(f => f.id === activeFolderId);
+      if (!folder || !folder.photos[lightboxIndex]) return;
+      openPhotoInfoModal(folder.photos[lightboxIndex].id);
+    }
+
+    function downloadCurrentLightboxPhoto() {
+      const folder = appState.folders.find(f => f.id === activeFolderId);
+      if (!folder || !folder.photos[lightboxIndex]) return;
+      downloadWatermarkedPhoto(folder.photos[lightboxIndex].id);
+    }
+
+    function openPhotoInfoModal(photoId) {
+      const folder = appState.folders.find(f => f.id === activeFolderId);
+      if (!folder) return;
+      const photo = folder.photos.find(p => p.id === photoId);
+      if (!photo) return;
+      document.getElementById("photo-info-code").textContent = photo.code;
+      const priceWrap = document.getElementById("photo-info-price-wrap");
+      const priceEl = document.getElementById("photo-info-price");
+      const hasPrice = photo.price !== undefined && photo.price !== null && String(photo.price).trim() !== "";
+      if (hasPrice) {
+        priceEl.textContent = `₹${Number(photo.price).toLocaleString("en-IN")}`;
+        priceWrap.classList.remove("hidden");
+      } else {
+        priceWrap.classList.add("hidden");
+      }
+      const desc = String(photo.description || "").trim();
+      document.getElementById("photo-info-desc").textContent = desc || "No description added yet.";
+      const dlBtn = document.getElementById("photo-info-download-btn");
+      if (dlBtn) dlBtn.onclick = () => downloadWatermarkedPhoto(photo.id);
+      document.getElementById("photo-info-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closePhotoInfoModal() {
+      document.getElementById("photo-info-modal").classList.add("hidden");
+    }
+
+    function downloadWatermarkedPhoto(photoId) {
+      const folder = appState.folders.find(f => f.id === activeFolderId);
+      if (!folder) return;
+      const photo = folder.photos.find(p => p.id === photoId);
+      if (!photo) return;
+
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+
+        ctx.drawImage(img, 0, 0, w, h);
+
+        ctx.save();
+        ctx.translate(w / 2, h / 2);
+        ctx.rotate(-Math.PI / 6);
+        const centerFontSize = Math.max(24, Math.round(Math.min(w, h) * 0.085));
+        ctx.font = `bold ${centerFontSize}px Georgia, "Playfair Display", serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "rgba(255, 253, 249, 0.28)";
+        ctx.strokeStyle = "rgba(46, 11, 12, 0.22)";
+        ctx.lineWidth = Math.max(1, centerFontSize * 0.04);
+        ctx.strokeText("Roma Event Decor", 0, 0);
+        ctx.fillText("Roma Event Decor", 0, 0);
+        ctx.restore();
+
+        const barH = Math.max(38, Math.round(h * 0.08));
+        ctx.fillStyle = "rgba(46, 11, 12, 0.78)";
+        ctx.fillRect(0, h - barH, w, barH);
+        const padX = Math.max(14, Math.round(w * 0.03));
+        const brandFontSize = Math.max(14, Math.round(barH * 0.44));
+        ctx.font = `bold ${brandFontSize}px Georgia, "Playfair Display", serif`;
+        ctx.fillStyle = "#D4AF37";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText("Roma Event Decor", padX, h - barH / 2);
+
+        const codeFontSize = Math.max(12, Math.round(barH * 0.36));
+        ctx.font = `bold ${codeFontSize}px monospace`;
+        ctx.fillStyle = "#FFFDF9";
+        ctx.textAlign = "right";
+        ctx.fillText(photo.code, w - padX, h - barH / 2);
+
+        const link = document.createElement("a");
+        link.href = canvas.toDataURL("image/jpeg", 0.92);
+        const safeCode = String(photo.code || "photo").replace(/[^a-z0-9_-]/gi, "_");
+        link.download = `Roma_Event_Decor_${safeCode}.jpg`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("Image downloaded with watermark!");
+      };
+      img.onerror = () => showToast("Image download failed.", "error");
+      img.src = photo.dataUrl;
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox-modal").classList.add("hidden");
+    }
+
+    function lightboxPrev() {
+      const folder = appState.folders.find(f => f.id === activeFolderId);
+      if (!folder || !folder.photos.length) return;
+      lightboxIndex = (lightboxIndex - 1 + folder.photos.length) % folder.photos.length;
+      updateLightbox();
+    }
+
+    function lightboxNext() {
+      const folder = appState.folders.find(f => f.id === activeFolderId);
+      if (!folder || !folder.photos.length) return;
+      lightboxIndex = (lightboxIndex + 1) % folder.photos.length;
+      updateLightbox();
+    }
+
+    // ==================== ADMIN FILE MANAGER ====================
+    function handleCreateFolder(e) {
+      e.preventDefault();
+      const input = document.getElementById("new-folder-name");
+      const name = input.value.trim();
+      if (!name) return;
+      appState.folders.push({ id: "fd_" + Date.now(), name, photos: [] });
+      input.value = "";
+      saveState();
+      renderAdminFolders();
+      showToast(`Folder "${name}" created!`);
+    }
+
+    function renderAdminFolders() {
+      const grid = document.getElementById("admin-folders-grid");
+      const nextPreview = document.getElementById("next-code-preview");
+      if (nextPreview) nextPreview.textContent = `Next Code: ${formatCode(appState.nextPhotoIndex)}`;
+      if (!grid) return;
+      if (appState.folders.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-ivory-200 text-sm text-charcoal-700">Empty Folder — Upar se naya folder banayein.</div>`;
+        return;
+      }
+      grid.innerHTML = appState.folders.map(f => {
+        const thumb = f.photos?.[0]?.dataUrl || "";
+        return `
+        <div class="bg-white rounded-2xl border border-ivory-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div onclick="adminOpenFolder('${f.id}')" class="cursor-pointer aspect-[4/3] bg-ivory-100 overflow-hidden flex items-center justify-center">
+            ${thumb
+              ? `<img src="${thumb}" alt="${escapeHtml(f.name)}" class="w-full h-full object-cover" />`
+              : `<i data-lucide="folder" class="w-12 h-12 text-gold-400/60"></i>`}
+          </div>
+          <div class="p-3.5 bg-ivory-50 border-t border-ivory-200 flex items-center justify-between gap-2">
+            <div onclick="adminOpenFolder('${f.id}')" class="cursor-pointer min-w-0 flex-1">
+              <h4 class="font-serif-luxury font-bold text-base text-maroon-900 truncate">${escapeHtml(f.name)}</h4>
+              <p class="text-[11px] text-charcoal-700/80">${f.photos.length} Photo${f.photos.length === 1 ? "" : "s"}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="openRenameFolderModal('${f.id}')" class="p-1.5 rounded-lg text-charcoal-700 hover:bg-ivory-200" title="Rename Folder">
+                <i data-lucide="edit-2" class="w-4 h-4"></i>
+              </button>
+              <button onclick="deleteFolder('${f.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50" title="Delete Folder">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    function openRenameFolderModal(folderId) {
+      const folder = appState.folders.find(f => f.id === folderId);
+      if (!folder) return;
+      document.getElementById("rename-folder-id").value = folder.id;
+      document.getElementById("rename-folder-input").value = folder.name;
+      document.getElementById("rename-folder-modal").classList.remove("hidden");
+    }
+
+    function closeRenameFolderModal() {
+      document.getElementById("rename-folder-modal").classList.add("hidden");
+    }
+
+    function confirmRenameFolder(e) {
+      e.preventDefault();
+      const id = document.getElementById("rename-folder-id").value;
+      const newName = document.getElementById("rename-folder-input").value.trim();
+      const folder = appState.folders.find(f => f.id === id);
+      if (folder && newName) {
+        folder.name = newName;
+        saveState();
+        renderAdminFolders();
+        showToast("Folder renamed!");
+      }
+      closeRenameFolderModal();
+    }
+
+    function deleteFolder(folderId) {
+      openConfirmModal("Delete Folder?", "Is folder aur iski saari photos delete ho jayengi.", () => {
+        appState.folders = appState.folders.filter(f => f.id !== folderId);
+        saveState();
+        renderAdminFolders();
+        showToast("Folder deleted.", "info");
+      });
+    }
+
+    function adminOpenFolder(folderId) {
+      activeFolderId = folderId;
+      document.getElementById("admin-folders-view").classList.add("hidden");
+      document.getElementById("admin-photos-view").classList.remove("hidden");
+      renderAdminPhotos();
+    }
+
+    function adminBackToFolders() {
+      document.getElementById("admin-photos-view").classList.add("hidden");
+      document.getElementById("admin-folders-view").classList.remove("hidden");
+      renderAdminFolders();
+    }
+
+    function renderAdminPhotos() {
+      const folder = appState.folders.find(f => f.id === activeFolderId);
+      if (!folder) return;
+      document.getElementById("admin-current-folder-name").textContent = folder.name;
+      document.getElementById("admin-current-folder-count").textContent = `${folder.photos.length} Photo${folder.photos.length === 1 ? "" : "s"}`;
+      document.getElementById("admin-next-code-badge").textContent = `Next: ${formatCode(appState.nextPhotoIndex)}`;
+      const grid = document.getElementById("admin-photos-grid");
+      if (folder.photos.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-ivory-200 text-sm text-charcoal-700">Empty Folder — Photos upload karein.</div>`;
+        return;
+      }
+      grid.innerHTML = folder.photos.map(p => {
+        const hasPrice = p.price !== undefined && p.price !== null && String(p.price).trim() !== "";
+        const descText = String(p.description || "").trim();
+        return `
+        <div class="bg-white rounded-2xl border border-ivory-200 overflow-hidden shadow-sm flex flex-col">
+          <div class="aspect-square bg-ivory-100 overflow-hidden">
+            <img src="${p.dataUrl}" alt="${escapeHtml(p.code)}" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-3 bg-ivory-50 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono font-bold text-sm sm:text-base text-maroon-900 truncate">${escapeHtml(p.code)}</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button onclick="openRenameModal('${p.id}')" class="p-1.5 rounded-lg text-charcoal-700 hover:bg-ivory-200" title="Edit Code, Price & Description">
+                    <i data-lucide="edit-2" class="w-4 h-4"></i>
+                  </button>
+                  <button onclick="deletePhoto('${p.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50" title="Delete Photo">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="mt-1 flex items-center justify-between text-xs">
+                ${hasPrice ? `<span class="font-bold text-emerald-700">₹${Number(p.price).toLocaleString("en-IN")}</span>` : `<span class="text-charcoal-700/60">No price set</span>`}
+              </div>
+              ${descText ? `<p class="text-[11px] text-charcoal-700/80 mt-1 line-clamp-2">${escapeHtml(descText)}</p>` : ``}
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    function compressImageDataUrl(dataUrl, maxDim = 1024, quality = 0.72) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    function handlePhotoUpload(e) {
+      const files = Array.from(e.target.files || []);
+      const folder = appState.folders.find(f => f.id === activeFolderId);
+      if (!folder || files.length === 0) return;
+
+      let loaded = 0;
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const originalDataUrl = ev.target.result;
+          const code = formatCode(appState.nextPhotoIndex++);
+          folder.photos.push({
+            id: "ph_" + Date.now() + "_" + Math.floor(Math.random() * 10000),
+            code,
+            price: "",
+            description: "",
+            dataUrl: originalDataUrl
+          });
+          loaded++;
+          if (loaded === files.length) {
+            saveState();
+            renderAdminPhotos();
+            showToast(`${loaded} photo(s) uploaded!`);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = "";
+    }
+
+    function openRenameModal(photoId) {
+      const folder = appState.folders.find(f => f.id === activeFolderId);
+      if (!folder) return;
+      const photo = folder.photos.find(p => p.id === photoId);
+      if (!photo) return;
+      document.getElementById("rename-photo-id").value = photo.id;
+      document.getElementById("rename-photo-input").value = photo.code;
+      document.getElementById("rename-photo-price").value = photo.price ?? "";
+      document.getElementById("rename-photo-desc").value = photo.description ?? "";
+      document.getElementById("rename-modal").classList.remove("hidden");
+    }
+
+    function closeRenameModal() {
+      document.getElementById("rename-modal").classList.add("hidden");
+    }
+
+    function confirmRenamePhoto(e) {
+      e.preventDefault();
+      const folder = appState.folders.find(f => f.id === activeFolderId);
+      if (!folder) return;
+      const id = document.getElementById("rename-photo-id").value;
+      const newCode = document.getElementById("rename-photo-input").value.trim();
+      const newPrice = document.getElementById("rename-photo-price").value.trim();
+      const newDesc = document.getElementById("rename-photo-desc").value.trim();
+      const photo = folder.photos.find(p => p.id === id);
+      if (photo && newCode) {
+        photo.code = newCode;
+        photo.price = newPrice;
+        photo.description = newDesc;
+        saveState();
+        renderAdminPhotos();
+        showToast("Photo details updated!");
+      }
+      closeRenameModal();
+    }
+
+    function deletePhoto(photoId) {
+      const folder = appState.folders.find(f => f.id === activeFolderId);
+      if (!folder) return;
+      openConfirmModal("Delete Photo?", "Kya aap is photo ko delete karna chahte hain?", () => {
+        folder.photos = folder.photos.filter(p => p.id !== photoId);
+        saveState();
+        renderAdminPhotos();
+        showToast("Photo deleted.", "info");
+      });
+    }
+
+    // ==================== PRODUCT DROPDOWN FOR SPREADSHEET ====================
+    function getAllProductsList() {
+      const list = [];
+      (appState.folders || []).forEach(f => {
+        (f.photos || []).forEach(p => {
+          list.push({ code: p.code, price: p.price ?? "", folder: f.name, dataUrl: p.dataUrl });
+        });
+      });
+      return list;
+    }
+
+    function onProductInput(e, ref) {
+      const inputEl = e.target;
+      const query = e && e.type === "input" ? String(inputEl?.value || "").trim().toLowerCase() : "";
+      const menu = document.getElementById("product-dropdown-menu");
+      if (!menu) return;
+      const allProducts = getAllProductsList();
+      const products = query
+        ? allProducts.filter(p => p.code.toLowerCase().includes(query) || p.folder.toLowerCase().includes(query))
+        : allProducts;
+      if (products.length === 0) {
+        menu.classList.add("hidden");
+        productDropdownItems = [];
+        productDropdownActiveIndex = -1;
+        return;
+      }
+      productDropdownCurrentRef = ref;
+      productDropdownItems = products;
+      productDropdownActiveIndex = products.length > 0 ? 0 : -1;
+      menu.innerHTML = products.map((p, idx) => {
+        const safeCodeAttr = String(p.code || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const safePriceAttr = String(p.price ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        return `
+        <button type="button" data-pd-index="${idx}" onmousedown="event.preventDefault(); selectProductForCell('${ref}', '${safeCodeAttr}', '${safePriceAttr}')"
+          class="w-full px-3 py-2 text-left hover:bg-ivory-100 flex items-center justify-between gap-2 text-xs ${idx === 0 ? 'bg-ivory-100 ring-1 ring-inset ring-gold-400/50' : ''}">
+          <div class="flex items-center gap-2 min-w-0">
+            <img src="${p.dataUrl}" class="w-6 h-6 rounded object-cover shrink-0 border border-ivory-200" />
+            <div class="min-w-0">
+              <div class="font-mono font-bold text-maroon-900 truncate">${escapeHtml(p.code)}</div>
+              <div class="text-[10px] text-charcoal-700/70 truncate">${escapeHtml(p.folder)}</div>
+            </div>
+          </div>
+          ${p.price ? `<span class="font-bold text-emerald-700 shrink-0">₹${Number(p.price).toLocaleString("en-IN")}</span>` : ""}
+        </button>
+      `;
+      }).join("");
+      if (inputEl && inputEl.getBoundingClientRect) {
+        const rect = inputEl.getBoundingClientRect();
+        menu.style.top = `${rect.bottom + 4}px`;
+        menu.style.left = `${rect.left}px`;
+        menu.style.minWidth = `${Math.max(220, rect.width)}px`;
+      }
+      menu.classList.remove("hidden");
+    }
+
+    function updateProductDropdownHighlight() {
+      const menu = document.getElementById("product-dropdown-menu");
+      if (!menu) return;
+      const buttons = menu.querySelectorAll("button[data-pd-index]");
+      buttons.forEach((btn, idx) => {
+        if (idx === productDropdownActiveIndex) {
+          btn.classList.add("bg-ivory-100", "ring-1", "ring-inset", "ring-gold-400/50");
+          btn.scrollIntoView({ block: "nearest" });
+        } else {
+          btn.classList.remove("bg-ivory-100", "ring-1", "ring-inset", "ring-gold-400/50");
+        }
+      });
+    }
+
+    function selectProductForCell(ref, code, price) {
+      isSelectingProduct = true;
+      const sheet = getActiveSheet();
+      const rowMatch = ref.match(/\d+/);
+      sheet.cells[ref] = code;
+      if (rowMatch) {
+        const r = parseInt(rowMatch[0], 10);
+        if (price !== "" && price !== undefined) {
+          sheet.cells["E" + r] = price;
+        }
+        if (!sheet.cells["D" + r]) sheet.cells["D" + r] = "1";
+        sheet.cells["F" + r] = `=D${r}*E${r}`;
+      }
+      const menu = document.getElementById("product-dropdown-menu");
+      if (menu) menu.classList.add("hidden");
+      saveState();
+      renderSpreadsheet();
+      setTimeout(() => { isSelectingProduct = false; }, 100);
+    }
+
+    // ==================== CLIENT DIRECTORY ====================
+    function formatShortDate(isoDate) {
+      if (!isoDate) return "";
+      const parts = String(isoDate).trim().split("-");
+      if (parts.length !== 3) return isoDate;
+      const yy = parts[0].slice(-2);
+      return `${parts[2]}-${parts[1]}-${yy}`;
+    }
+
+    function getClientDateRange(sheetObj) {
+      const sheet = sheetObj;
+      if (!sheet || !sheet.cells) return { label: "-", first: "", last: "" };
+      const rows = sheet.rows || 10;
+      const dates = [];
+      for (let r = 2; r <= rows; r++) {
+        const raw = String(sheet.cells["A" + r] || "").trim();
+        if (raw) dates.push(raw);
+      }
+      if (dates.length === 0) return { label: "-", first: "", last: "" };
+      dates.sort();
+      const first = dates[0];
+      const last = dates[dates.length - 1];
+      const label = first === last
+        ? formatShortDate(first)
+        : `${formatShortDate(first)} to ${formatShortDate(last)}`;
+      return { label, first, last };
+    }
+
+    function setNetPayableSort(mode) {
+      clientNetPayableSort = mode || "none";
+      clientCurrentPage = 1;
+      renderClientsTable();
+    }
+
+    function toggleWorkDateSort() {
+      if (clientNetPayableSort === "date_asc") {
+        clientNetPayableSort = "date_desc";
+      } else {
+        clientNetPayableSort = "date_asc";
+      }
+      clientCurrentPage = 1;
+      const sel = document.getElementById("client-sort-select");
+      if (sel) sel.value = clientNetPayableSort;
+      renderClientsTable();
+    }
+
+    function toggleNetPayableSort() {
+      if (clientNetPayableSort === "desc") {
+        clientNetPayableSort = "asc";
+      } else {
+        clientNetPayableSort = "desc";
+      }
+      clientCurrentPage = 1;
+      const sel = document.getElementById("client-sort-select");
+      if (sel) sel.value = clientNetPayableSort;
+      renderClientsTable();
+    }
+
+    function goToClientPage(page) {
+      clientCurrentPage = page;
+      renderClientsTable();
+    }
+
+    function renderClientsTable() {
+      const tbody = document.getElementById("clients-table-body");
+      const emptyEl = document.getElementById("clients-empty-state");
+      const badge = document.getElementById("client-total-badge");
+      const searchInput = document.getElementById("client-search-input");
+      const dateSortIcon = document.getElementById("work-date-sort-icon");
+      const sortIcon = document.getElementById("net-payable-sort-icon");
+      const paginationEl = document.getElementById("clients-pagination");
+      if (!tbody) return;
+
+      if (dateSortIcon) {
+        dateSortIcon.textContent = clientNetPayableSort === "date_asc" ? "↑" : clientNetPayableSort === "date_desc" ? "↓" : "⇅";
+      }
+      if (sortIcon) {
+        sortIcon.textContent = clientNetPayableSort === "desc" ? "↓" : clientNetPayableSort === "asc" ? "↑" : "⇅";
+      }
+
+      const query = String(searchInput?.value || "").trim().toLowerCase();
+      badge.textContent = `${appState.clients.length} Client${appState.clients.length === 1 ? "" : "s"}`;
+
+      if (appState.clients.length === 0) {
+        tbody.innerHTML = "";
+        emptyEl.textContent = "Abhi koi client add nahi kiya gaya hai.";
+        emptyEl.classList.remove("hidden");
+        if (paginationEl) paginationEl.classList.add("hidden");
+        activeClientId = null;
+        return;
+      }
+
+      let filteredClients = appState.clients.map(c => ({
+        client: c,
+        billing: getSheetBillingSummary(c.sheet || createDefaultClientSheet()),
+        dateRange: getClientDateRange(c.sheet)
+      }));
+
+      if (query) {
+        filteredClients = filteredClients.filter(({ client }) =>
+          String(client.name || "").toLowerCase().includes(query) ||
+          String(client.billNo || "").toLowerCase().includes(query) ||
+          String(client.phone || "").toLowerCase().includes(query) ||
+          String(client.address || "").toLowerCase().includes(query)
+        );
+      }
+
+      if (clientNetPayableSort === "desc") {
+        filteredClients.sort((a, b) => b.billing.due - a.billing.due);
+      } else if (clientNetPayableSort === "asc") {
+        filteredClients.sort((a, b) => a.billing.due - b.billing.due);
+      } else if (clientNetPayableSort === "date_asc") {
+        filteredClients.sort((a, b) => {
+          if (!a.dateRange.first && !b.dateRange.first) return 0;
+          if (!a.dateRange.first) return 1;
+          if (!b.dateRange.first) return -1;
+          return a.dateRange.first.localeCompare(b.dateRange.first);
+        });
+      } else if (clientNetPayableSort === "date_desc") {
+        filteredClients.sort((a, b) => {
+          if (!a.dateRange.first && !b.dateRange.first) return 0;
+          if (!a.dateRange.first) return 1;
+          if (!b.dateRange.first) return -1;
+          return b.dateRange.first.localeCompare(a.dateRange.first);
+        });
+      }
+
+      if (filteredClients.length === 0) {
+        tbody.innerHTML = "";
+        emptyEl.textContent = `"${searchInput.value.trim()}" se milta koi client nahi mila.`;
+        emptyEl.classList.remove("hidden");
+        if (paginationEl) paginationEl.classList.add("hidden");
+        return;
+      }
+
+      const totalPages = Math.max(1, Math.ceil(filteredClients.length / CLIENTS_PER_PAGE));
+      if (clientCurrentPage > totalPages) clientCurrentPage = totalPages;
+      if (clientCurrentPage < 1) clientCurrentPage = 1;
+      const startIdx = (clientCurrentPage - 1) * CLIENTS_PER_PAGE;
+      const pageClients = filteredClients.slice(startIdx, startIdx + CLIENTS_PER_PAGE);
+
+      emptyEl.classList.add("hidden");
+      tbody.innerHTML = pageClients.map(({ client: c, billing, dateRange }) => {
+        const isSelected = c.id === activeClientId;
+        const dueAmountText = billing.due > 0
+          ? `₹${billing.due.toLocaleString("en-IN")}`
+          : `<span class="text-emerald-700 font-semibold">₹0</span>`;
+        return `
+        <tr onclick="selectClientForSheet('${c.id}')" class="cursor-pointer transition-colors ${isSelected ? 'bg-gold-500/15 ring-1 ring-inset ring-gold-400/50' : 'hover:bg-ivory-50/70'}">
+          <td class="py-3 px-4 font-mono text-xs font-bold text-maroon-900 whitespace-nowrap">${escapeHtml(c.billNo || "-")}</td>
+          <td class="py-3 px-4 font-semibold text-charcoal-900">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-gold-500' : 'bg-ivory-300'}"></span>
+              ${escapeHtml(c.name)}
+            </div>
+          </td>
+          <td class="py-3 px-4 text-charcoal-700">${escapeHtml(c.address)}</td>
+          <td class="py-3 px-4 font-mono text-xs text-charcoal-800">${escapeHtml(c.phone)}</td>
+          <td class="py-3 px-4">
+            ${c.isWhatsapp
+              ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">Yes</span>`
+              : `<span class="text-xs text-charcoal-700/60">No</span>`}
+          </td>
+          <td data-work-date="${c.id}" class="py-3 px-4 text-xs font-medium text-charcoal-800 whitespace-nowrap">${escapeHtml(dateRange.label)}</td>
+          <td data-net-payable="${c.id}" class="py-3 px-4 text-right font-bold text-maroon-900 whitespace-nowrap">${dueAmountText}</td>
+          <td class="py-3 px-4 text-right whitespace-nowrap" onclick="event.stopPropagation()">
+            <button onclick="selectClientForSheet('${c.id}')" class="p-1.5 rounded-lg ${isSelected ? 'text-gold-700 bg-gold-500/20' : 'text-gold-600 hover:bg-gold-500/10'} mr-1" title="Open Excel Sheet">
+              <i data-lucide="sheet" class="w-4 h-4"></i>
+            </button>
+            <button onclick="editClient('${c.id}')" class="p-1.5 rounded-lg text-charcoal-700 hover:bg-ivory-200 mr-1" title="Edit">
+              <i data-lucide="edit-2" class="w-4 h-4"></i>
+            </button>
+            <button onclick="deleteClient('${c.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50" title="Delete">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </td>
+        </tr>
+      `}).join("");
+
+      if (paginationEl) {
+        if (filteredClients.length <= CLIENTS_PER_PAGE) {
+          paginationEl.classList.add("hidden");
+        } else {
+          const endIdx = Math.min(startIdx + CLIENTS_PER_PAGE, filteredClients.length);
+          let pageBtns = "";
+          for (let p = 1; p <= totalPages; p++) {
+            const activeCls = p === clientCurrentPage
+              ? "bg-maroon-900 text-gold-400 border-maroon-900"
+              : "bg-white hover:bg-ivory-100 text-charcoal-800 border-ivory-300";
+            pageBtns += `<button type="button" onclick="goToClientPage(${p})" class="px-2.5 py-1 rounded-lg border font-semibold transition-all ${activeCls}">${p}</button>`;
+          }
+          let jumpOptions = "";
+          for (let p = 1; p <= totalPages; p++) {
+            jumpOptions += `<option value="${p}" ${p === clientCurrentPage ? "selected" : ""}>Page ${p}</option>`;
+          }
+          paginationEl.innerHTML = `
+            <span class="font-medium text-charcoal-700">Showing <strong>${startIdx + 1}-${endIdx}</strong> of <strong>${filteredClients.length}</strong> clients</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <label for="client-page-jump" class="text-[11px] font-semibold text-charcoal-700 mr-0.5">Go to:</label>
+              <select id="client-page-jump" onchange="goToClientPage(Number(this.value))"
+                class="px-2.5 py-1 rounded-lg border border-ivory-300 bg-ivory-50 text-xs font-semibold text-maroon-900 focus:outline-none focus:ring-2 focus:ring-gold-400 mr-1">
+                ${jumpOptions}
+              </select>
+              <button type="button" onclick="goToClientPage(${clientCurrentPage - 1})" ${clientCurrentPage === 1 ? "disabled" : ""}
+                class="px-3 py-1 rounded-lg border border-ivory-300 bg-white hover:bg-ivory-100 font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-all">Prev</button>
+              ${pageBtns}
+              <button type="button" onclick="goToClientPage(${clientCurrentPage + 1})" ${clientCurrentPage === totalPages ? "disabled" : ""}
+                class="px-3 py-1 rounded-lg border border-ivory-300 bg-white hover:bg-ivory-100 font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-all">Next</button>
+            </div>
+          `;
+          paginationEl.classList.remove("hidden");
+        }
+      }
+
+      lucide.createIcons();
+    }
+
+    function getActiveSheet() {
+      if (activeClientId) {
+        const client = appState.clients.find(c => c.id === activeClientId);
+        if (client) {
+          if (!client.sheet) client.sheet = createDefaultClientSheet();
+          return client.sheet;
+        }
+      }
+      if (!appState.sheet) appState.sheet = createDefaultClientSheet();
+      return appState.sheet;
+    }
+
+    function selectClientForSheet(clientId) {
+      activeClientId = clientId;
+      selectedCellRef = "A1";
+      renderClientsTable();
+      renderSpreadsheet();
+      const client = appState.clients.find(c => c.id === clientId);
+      if (client) showToast(`Showing Excel sheet for ${client.name}`, "info");
+    }
+
+    function handleSaveClient(e) {
+      e.preventDefault();
+      const editId = document.getElementById("edit-client-id").value;
+      const name = document.getElementById("client-name").value.trim();
+      const address = document.getElementById("client-address").value.trim();
+      const phone = document.getElementById("client-phone").value.trim();
+      const isWhatsapp = document.getElementById("client-whatsapp").checked;
+      if (!name || !address || !phone) return;
+
+      if (editId) {
+        const client = appState.clients.find(c => c.id === editId);
+        if (client) {
+          client.name = name;
+          client.address = address;
+          client.phone = phone;
+          client.isWhatsapp = isWhatsapp;
+          showToast("Client updated!");
+        }
+      } else {
+        const newClient = {
+          id: "cl_" + Date.now(),
+          billNo: formatBillNo(appState.nextBillIndex++),
+          name, address, phone, isWhatsapp,
+          sheet: createDefaultClientSheet()
+        };
+        appState.clients.push(newClient);
+        activeClientId = newClient.id;
+        showToast(`Client added! Bill No: ${newClient.billNo}`);
+      }
+      resetClientForm();
+      saveState();
+      renderClientsTable();
+      renderSpreadsheet();
+    }
+
+    function editClient(id) {
+      const client = appState.clients.find(c => c.id === id);
+      if (!client) return;
+      document.getElementById("edit-client-id").value = client.id;
+      document.getElementById("client-name").value = client.name;
+      document.getElementById("client-address").value = client.address;
+      document.getElementById("client-phone").value = client.phone;
+      document.getElementById("client-whatsapp").checked = !!client.isWhatsapp;
+      document.getElementById("client-submit-btn").innerHTML = `<i data-lucide="save" class="w-4 h-4 text-gold-400"></i><span>Update Client</span>`;
+      document.getElementById("client-cancel-edit").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function resetClientForm() {
+      const form = document.getElementById("client-form");
+      if (form) form.reset();
+      document.getElementById("edit-client-id").value = "";
+      document.getElementById("client-submit-btn").innerHTML = `<i data-lucide="save" class="w-4 h-4 text-gold-400"></i><span>Add Client</span>`;
+      document.getElementById("client-cancel-edit").classList.add("hidden");
+      lucide.createIcons();
+    }
+
+    function deleteClient(id) {
+      openConfirmModal("Delete Client?", "Kya aap is client record ko delete karna chahte hain?", () => {
+        appState.clients = appState.clients.filter(c => c.id !== id);
+        if (activeClientId === id) {
+          activeClientId = appState.clients.length > 0 ? appState.clients[0].id : null;
+        }
+        saveState();
+        renderClientsTable();
+        renderSpreadsheet();
+        showToast("Client deleted.", "info");
+      });
+    }
+
+    // ==================== SPREADSHEET ====================
+    function colIndexToLetter(idx) {
+      let s = "";
+      let n = idx;
+      while (n >= 0) {
+        s = String.fromCharCode((n % 26) + 65) + s;
+        n = Math.floor(n / 26) - 1;
+      }
+      return s;
+    }
+
+    function letterToColIndex(letters) {
+      let col = 0;
+      for (let i = 0; i < letters.length; i++) {
+        col = col * 26 + (letters.charCodeAt(i) - 64);
+      }
+      return col - 1;
+    }
+
+    function evaluateCellForSheet(sheet, ref, visited = new Set()) {
+      const raw = sheet?.cells?.[ref];
+      if (raw === undefined || raw === null) return "";
+      const str = String(raw).trim();
+      if (!str.startsWith("=")) return raw;
+      if (visited.has(ref)) return "#CYCLE";
+      visited.add(ref);
+      try {
+        let expr = str.slice(1).toUpperCase();
+        expr = expr.replace(/SUM\(([A-Z]+\d+):([A-Z]+\d+)\)/g, (_, start, end) => {
+          const sCol = letterToColIndex(start.match(/[A-Z]+/)[0]);
+          const sRow = parseInt(start.match(/\d+/)[0], 10);
+          const eCol = letterToColIndex(end.match(/[A-Z]+/)[0]);
+          const eRow = parseInt(end.match(/\d+/)[0], 10);
+          let sum = 0;
+          for (let r = Math.min(sRow, eRow); r <= Math.max(sRow, eRow); r++) {
+            for (let c = Math.min(sCol, eCol); c <= Math.max(sCol, eCol); c++) {
+              const v = parseFloat(evaluateCellForSheet(sheet, colIndexToLetter(c) + r, new Set(visited)));
+              if (!isNaN(v)) sum += v;
+            }
+          }
+          return sum;
+        });
+        expr = expr.replace(/\b([A-Z]+\d+)\b/g, (cellRef) => {
+          const v = parseFloat(evaluateCellForSheet(sheet, cellRef, new Set(visited)));
+          return isNaN(v) ? 0 : v;
+        });
+        if (!/^[0-9+\-*/().\s]+$/.test(expr)) return "#ERR";
+        const result = Function(`"use strict"; return (${expr})`)();
+        return Number.isFinite(result) ? Math.round(result * 100) / 100 : "#ERR";
+      } catch {
+        return "#ERR";
+      }
+    }
+
+    function evaluateCell(ref, visited = new Set()) {
+      return evaluateCellForSheet(getActiveSheet(), ref, visited);
+    }
+
+    function renderSpreadsheet() {
+      const table = document.getElementById("spreadsheet-table");
+      const badgeEl = document.getElementById("active-sheet-client-badge");
+      const billBadgeEl = document.getElementById("active-sheet-bill-badge");
+      const sheet = getActiveSheet();
+      const { rows, cols, cells } = sheet;
+
+      if (badgeEl) {
+        const client = appState.clients.find(c => c.id === activeClientId);
+        if (client) {
+          badgeEl.textContent = client.name;
+          badgeEl.classList.remove("hidden");
+          if (billBadgeEl) {
+            billBadgeEl.textContent = `Bill No: ${client.billNo || "-"}`;
+            billBadgeEl.classList.remove("hidden");
+          }
+        } else {
+          badgeEl.classList.add("hidden");
+          if (billBadgeEl) billBadgeEl.classList.add("hidden");
+        }
+      }
+
+      let html = `<thead><tr class="bg-ivory-100 border-b border-ivory-300">`;
+      html += `<th class="w-10 min-w-[40px] py-2 border-r border-ivory-300 bg-ivory-200/60 text-xs text-charcoal-700"></th>`;
+      const defaultHeaders = ["Date", "Function Name", "Product", "Qty", "Price", "Total", "Remark"];
+      for (let c = 0; c < cols; c++) {
+        const letter = colIndexToLetter(c);
+        const hint = defaultHeaders[c] ? ` (${defaultHeaders[c]})` : "";
+        html += `<th class="min-w-[130px] py-2 px-2 border-r border-ivory-300 text-xs font-bold text-charcoal-700 text-center">${letter}${hint}</th>`;
+      }
+      html += `</tr></thead><tbody>`;
+
+      for (let r = 1; r <= rows; r++) {
+        html += `<tr class="border-b border-ivory-200 ${r === 1 ? 'bg-ivory-50 font-semibold' : ''}">`;
+        html += `<td class="bg-ivory-100 border-r border-ivory-300 text-center text-xs font-bold text-charcoal-700 py-1.5 select-none">${r}</td>`;
+        for (let c = 0; c < cols; c++) {
+          const ref = colIndexToLetter(c) + r;
+          const raw = cells[ref] ?? "";
+          const display = evaluateCell(ref);
+          const isFormula = String(raw).startsWith("=");
+          const isSelected = ref === selectedCellRef;
+          const isDateCell = c === 0 && r > 1;
+          const isProductCell = c === 2 && r > 1;
+          const inputType = isDateCell ? "date" : "text";
+          const cellValue = isDateCell ? escapeHtml(raw) : escapeHtml(display);
+          html += `<td class="p-0 border-r border-ivory-200">
+            <input
+              type="${inputType}"
+              ${isProductCell ? `placeholder="Select / type code..." oninput="onProductInput(event, '${ref}')"` : ''}
+              data-ref="${ref}"
+              value="${cellValue}"
+              class="sheet-cell w-full px-2.5 py-2 text-xs sm:text-sm bg-transparent ${isFormula ? "font-semibold text-gold-700" : "text-charcoal-900"} ${isSelected ? "bg-gold-500/5" : ""}"
+              onfocus="onCellFocus(event, '${ref}')"
+              ${isDateCell ? `onchange="onDateCellChange(event, '${ref}')"` : ""}
+              onblur="onCellBlur(event, '${ref}')"
+              onkeydown="onCellKeydown(event, '${ref}')"
+            />
+          </td>`;
+        }
+        html += `</tr>`;
+      }
+      html += `</tbody>`;
+      table.innerHTML = html;
+
+      document.getElementById("formula-cell-ref").textContent = selectedCellRef;
+      document.getElementById("formula-bar-input").value = sheet.cells[selectedCellRef] ?? "";
+      updateSheetSummaryUI();
+    }
+
+    function getSheetBillingSummary(sheetObj = null) {
+      const sheet = sheetObj || getActiveSheet();
+      const rows = sheet.rows || 10;
+      let totalAmount = 0;
+      for (let r = 2; r <= rows; r++) {
+        const val = parseFloat(evaluateCellForSheet(sheet, "F" + r));
+        if (!isNaN(val)) totalAmount += val;
+      }
+      totalAmount = Math.round(totalAmount * 100) / 100;
+
+      const summary = sheet.summary || { discountType: "amount", discountValue: "", payments: [] };
+      const discountType = summary.discountType === "percent" ? "percent" : "amount";
+      const discountInput = parseFloat(summary.discountValue);
+      const safeDiscountInput = isNaN(discountInput) || discountInput < 0 ? 0 : discountInput;
+
+      let discountAmount = discountType === "percent"
+        ? Math.round((totalAmount * safeDiscountInput / 100) * 100) / 100
+        : safeDiscountInput;
+      if (discountAmount > totalAmount) discountAmount = totalAmount;
+
+      const netPayable = Math.round((totalAmount - discountAmount) * 100) / 100;
+      const payments = Array.isArray(summary.payments) ? summary.payments : [];
+      const totalPaid = Math.round(payments.reduce((sum, p) => sum + (parseFloat(p.amount) || 0), 0) * 100) / 100;
+      const due = Math.round((netPayable - totalPaid) * 100) / 100;
+
+      return { totalAmount, discountType, discountInput: safeDiscountInput, discountAmount, netPayable, advance: 0, payments, extraPaid: totalPaid, totalPaid, due };
+    }
+
+    function updateSheetSummaryUI() {
+      const sheet = getActiveSheet();
+      if (!sheet.summary) sheet.summary = { discountType: "amount", discountValue: "", payments: [] };
+      if (!Array.isArray(sheet.summary.payments)) sheet.summary.payments = [];
+      const typeEl = document.getElementById("summary-discount-type");
+      const discEl = document.getElementById("summary-discount-value");
+      const totalEl = document.getElementById("summary-total-amount");
+      const netEl = document.getElementById("summary-net-amount");
+      const dueEl = document.getElementById("summary-due-amount");
+      const totalPaidBadge = document.getElementById("summary-total-paid-badge");
+      const dateInput = document.getElementById("payment-date-input");
+      if (!totalEl) return;
+
+      if (dateInput && !dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
+      if (typeEl && document.activeElement !== typeEl) typeEl.value = sheet.summary.discountType || "amount";
+      if (discEl && document.activeElement !== discEl) discEl.value = sheet.summary.discountValue ?? "";
+
+      const billing = getSheetBillingSummary(sheet);
+      totalEl.textContent = `₹${billing.totalAmount.toLocaleString("en-IN")}`;
+      if (netEl) netEl.textContent = `₹${billing.netPayable.toLocaleString("en-IN")}`;
+      if (dueEl) dueEl.textContent = `₹${billing.due.toLocaleString("en-IN")}`;
+      if (totalPaidBadge) totalPaidBadge.textContent = `Total Paid: ₹${billing.totalPaid.toLocaleString("en-IN")}`;
+      renderPaymentHistoryList(billing.payments);
+
+      if (activeClientId) {
+        const netCell = document.querySelector(`td[data-net-payable="${activeClientId}"]`);
+        if (netCell) {
+          netCell.innerHTML = billing.due > 0
+            ? `₹${billing.due.toLocaleString("en-IN")}`
+            : `<span class="text-emerald-700 font-semibold">₹0</span>`;
+        }
+      }
+    }
+
+    function renderPaymentHistoryList(payments) {
+      const listEl = document.getElementById("payment-history-list");
+      if (!listEl) return;
+      if (!Array.isArray(payments) || payments.length === 0) {
+        listEl.innerHTML = `<div class="text-xs text-charcoal-700/60 bg-white border border-ivory-200 rounded-lg px-3 py-2 text-center">Abhi koi payment add nahi kiya gaya hai.</div>`;
+        return;
+      }
+      listEl.innerHTML = payments.map((p, idx) => `
+        <div class="flex items-center justify-between gap-2 bg-white border border-ivory-200 rounded-lg px-3 py-2 text-xs">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0 text-[10px]">${idx + 1}</span>
+            <div class="min-w-0">
+              <span class="font-bold text-emerald-700">₹${Number(p.amount || 0).toLocaleString("en-IN")}</span>
+              <span class="text-charcoal-700/70 ml-1.5">${escapeHtml(p.date || "-")}</span>
+              ${p.note ? `<span class="text-charcoal-800 ml-1.5">&bull; ${escapeHtml(p.note)}</span>` : ""}
+            </div>
+          </div>
+          <button type="button" onclick="deletePaymentEntry(${idx})" class="p-1 rounded-md text-rose-600 hover:bg-rose-50 shrink-0" title="Delete Payment">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    function addPaymentEntry() {
+      const sheet = getActiveSheet();
+      if (!sheet.summary) sheet.summary = { discountType: "amount", discountValue: "", payments: [] };
+      if (!Array.isArray(sheet.summary.payments)) sheet.summary.payments = [];
+
+      const dateEl = document.getElementById("payment-date-input");
+      const amountEl = document.getElementById("payment-amount-input");
+      const noteEl = document.getElementById("payment-note-input");
+
+      const amount = parseFloat(amountEl?.value);
+      if (isNaN(amount) || amount <= 0) {
+        showToast("Sahi payment amount (₹) enter karein.", "error");
+        return;
+      }
+
+      sheet.summary.payments.push({
+        date: dateEl?.value || new Date().toISOString().slice(0, 10),
+        amount: Math.round(amount * 100) / 100,
+        note: (noteEl?.value || "").trim()
+      });
+
+      if (amountEl) amountEl.value = "";
+      if (noteEl) noteEl.value = "";
+      saveState();
+      updateSheetSummaryUI();
+      showToast("Payment added!");
+    }
+
+    function deletePaymentEntry(idx) {
+      const sheet = getActiveSheet();
+      if (!sheet.summary || !Array.isArray(sheet.summary.payments)) return;
+      sheet.summary.payments.splice(idx, 1);
+      saveState();
+      updateSheetSummaryUI();
+      showToast("Payment removed.", "info");
+    }
+
+    function onSummaryChange() {
+      const sheet = getActiveSheet();
+      if (!sheet.summary) sheet.summary = { discountType: "amount", discountValue: "", payments: [] };
+      const typeEl = document.getElementById("summary-discount-type");
+      const discEl = document.getElementById("summary-discount-value");
+      sheet.summary.discountType = typeEl ? typeEl.value : "amount";
+      sheet.summary.discountValue = discEl ? discEl.value : "";
+      saveState();
+      updateSheetSummaryUI();
+    }
+
+    function onCellFocus(e, ref) {
+      if (productDropdownHideTimer) {
+        clearTimeout(productDropdownHideTimer);
+        productDropdownHideTimer = null;
+      }
+      selectedCellRef = ref;
+      const sheet = getActiveSheet();
+      const raw = sheet.cells[ref] ?? "";
+      const refEl = document.getElementById("formula-cell-ref");
+      const formulaInput = document.getElementById("formula-bar-input");
+      if (refEl) refEl.textContent = ref;
+      if (formulaInput) formulaInput.value = raw;
+      if (e.target && e.target.type !== "date") e.target.value = raw;
+      if (/^C\d+$/.test(ref) && parseInt(ref.slice(1), 10) > 1) {
+        onProductInput(e, ref);
+      }
+    }
+
+    function onDateCellChange(e, ref) {
+      const sheet = getActiveSheet();
+      sheet.cells[ref] = e.target.value;
+      saveState();
+      if (activeClientId) {
+        const dateCell = document.querySelector(`td[data-work-date="${activeClientId}"]`);
+        if (dateCell) {
+          dateCell.textContent = getClientDateRange(sheet).label;
+        }
+      }
+      checkUpcomingReminders(false);
+    }
+
+    function onCellBlur(e, ref) {
+      if (isSelectingProduct) return;
+      if (productDropdownHideTimer) clearTimeout(productDropdownHideTimer);
+      productDropdownHideTimer = setTimeout(() => {
+        const menu = document.getElementById("product-dropdown-menu");
+        if (menu) menu.classList.add("hidden");
+        productDropdownHideTimer = null;
+      }, 150);
+      const sheet = getActiveSheet();
+      sheet.cells[ref] = e.target.value;
+      const match = ref.match(/^([DE])(\d+)$/);
+      if (match) {
+        const rowNum = parseInt(match[2], 10);
+        if (rowNum > 1) {
+          const qtyVal = sheet.cells["D" + rowNum];
+          const priceVal = sheet.cells["E" + rowNum];
+          if ((qtyVal !== undefined && qtyVal !== "") || (priceVal !== undefined && priceVal !== "")) {
+            sheet.cells["F" + rowNum] = `=D${rowNum}*E${rowNum}`;
+          }
+        }
+      }
+      saveState();
+      renderSpreadsheet();
+    }
+
+    function onCellKeydown(e, ref) {
+      const match = ref.match(/^([A-Z]+)(\d+)$/);
+      const sheet = getActiveSheet();
+      if (!match || !sheet) return;
+
+      const menu = document.getElementById("product-dropdown-menu");
+      const isDropdownOpen = /^C\d+$/.test(ref) && parseInt(ref.slice(1), 10) > 1 && menu && !menu.classList.contains("hidden") && productDropdownItems.length > 0;
+
+      if (isDropdownOpen) {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          productDropdownActiveIndex = (productDropdownActiveIndex + 1) % productDropdownItems.length;
+          updateProductDropdownHighlight();
+          return;
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          productDropdownActiveIndex = (productDropdownActiveIndex - 1 + productDropdownItems.length) % productDropdownItems.length;
+          updateProductDropdownHighlight();
+          return;
+        } else if (e.key === "Enter" && productDropdownActiveIndex >= 0) {
+          e.preventDefault();
+          const chosen = productDropdownItems[productDropdownActiveIndex];
+          if (chosen) {
+            selectProductForCell(ref, chosen.code, chosen.price);
+          }
+          return;
+        } else if (e.key === "Escape") {
+          menu.classList.add("hidden");
+          return;
+        }
+      }
+
+      const colIdx = letterToColIndex(match[1]);
+      const rowNum = parseInt(match[2], 10);
+
+      const moveToCell = (targetCol, targetRow) => {
+        e.target.blur();
+        if (targetRow >= 1 && targetRow <= sheet.rows && targetCol >= 0 && targetCol < sheet.cols) {
+          const nextRef = colIndexToLetter(targetCol) + targetRow;
+          setTimeout(() => {
+            const nextEl = document.querySelector(`input[data-ref="${nextRef}"]`);
+            if (nextEl) {
+              nextEl.focus();
+              if (nextEl.type !== "date" && typeof nextEl.select === "function") {
+                nextEl.select();
+              }
+            }
+          }, 30);
+        }
+      };
+
+      if (e.key === "Tab") {
+        e.preventDefault();
+        let nextCol = e.shiftKey ? colIdx - 1 : colIdx + 1;
+        let nextRow = rowNum;
+        if (nextCol >= sheet.cols) {
+          nextCol = 0;
+          nextRow = rowNum + 1;
+        } else if (nextCol < 0) {
+          nextCol = sheet.cols - 1;
+          nextRow = rowNum - 1;
+        }
+        moveToCell(nextCol, nextRow);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const nextRow = e.shiftKey ? rowNum - 1 : rowNum + 1;
+        moveToCell(colIdx, nextRow);
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        moveToCell(colIdx, rowNum + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        moveToCell(colIdx, rowNum - 1);
+      } else if (e.key === "ArrowRight") {
+        if (e.target.type === "date" || e.target.selectionEnd === e.target.value.length) {
+          e.preventDefault();
+          moveToCell(colIdx + 1, rowNum);
+        }
+      } else if (e.key === "ArrowLeft") {
+        if (e.target.type === "date" || e.target.selectionStart === 0) {
+          e.preventDefault();
+          moveToCell(colIdx - 1, rowNum);
+        }
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        e.target.value = sheet.cells[ref] ?? "";
+        e.target.blur();
+      }
+    }
+
+    function handleFormulaBarInput(e) {
+      getActiveSheet().cells[selectedCellRef] = e.target.value;
+      const cellEl = document.querySelector(`input[data-ref="${selectedCellRef}"]`);
+      if (cellEl) cellEl.value = e.target.value;
+    }
+
+    function handleFormulaBarKeydown(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        saveState();
+        renderSpreadsheet();
+      }
+    }
+
+    function sheetAddRow() {
+      getActiveSheet().rows += 1;
+      saveState();
+      renderSpreadsheet();
+    }
+
+    function sheetRemoveRow() {
+      const sheet = getActiveSheet();
+      if (sheet.rows <= 1) return;
+      sheet.rows -= 1;
+      saveState();
+      renderSpreadsheet();
+    }
+
+    function sheetAddCol() {
+      getActiveSheet().cols += 1;
+      saveState();
+      renderSpreadsheet();
+    }
+
+    function sheetRemoveCol() {
+      const sheet = getActiveSheet();
+      if (sheet.cols <= 1) return;
+      sheet.cols -= 1;
+      saveState();
+      renderSpreadsheet();
+    }
+
+    function sheetExportCSV() {
+      const { rows, cols } = getActiveSheet();
+      const client = appState.clients.find(c => c.id === activeClientId);
+      const safeName = client ? client.name.replace(/[^a-z0-9]/gi, "_").toLowerCase() : "general";
+      const csvRows = [];
+      for (let r = 1; r <= rows; r++) {
+        const rowData = [];
+        for (let c = 0; c < cols; c++) {
+          const val = String(evaluateCell(colIndexToLetter(c) + r)).replace(/"/g, '""');
+          rowData.push(`"${val}"`);
+        }
+        csvRows.push(rowData.join(","));
+      }
+      const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `roma_event_decor_${safeName}-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("CSV exported!");
+    }
+
+    function sheetExportPDF() {
+      const pdfInfo = buildClientPDF();
+      if (!pdfInfo) return;
+      pdfInfo.doc.save(pdfInfo.fileName);
+      showToast("PDF downloaded! Ab ise WhatsApp par attach karke bhej sakte hain.");
+    }
+
+    function buildClientPDF() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast("PDF library load nahi hui. Internet check karein.", "error");
+        return null;
+      }
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      const { rows, cols } = getActiveSheet();
+      const client = appState.clients.find(c => c.id === activeClientId);
+      const clientName = client ? client.name : "General Estimate";
+      const safeName = client ? client.name.replace(/[^a-z0-9]/gi, "_").toLowerCase() : "general";
+
+      doc.setFillColor(46, 11, 12);
+      doc.rect(0, 0, 210, 30, "F");
+      doc.setTextColor(212, 175, 55);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(18);
+      doc.text("Roma Event Decor", 14, 14);
+      doc.setTextColor(255, 253, 249);
+      doc.setFontSize(10);
+      doc.setFont("helvetica", "normal");
+      doc.text("Wedding Decoration  |  Prop. Rahul Kumar  |  Kalinath Chowk, Gola", 14, 21);
+      doc.text("Call: 8271097502  |  WhatsApp: 6207872586", 14, 26);
+
+      doc.setTextColor(42, 37, 32);
+      doc.setFontSize(11);
+      doc.setFont("helvetica", "bold");
+      doc.text(`Client: ${clientName}`, 14, 40);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.5);
+      if (client) doc.text(`Phone: ${client.phone}   |   Address: ${client.address}`, 14, 46);
+      if (client && client.billNo) doc.text(`Bill No: ${client.billNo}`, 160, 46);
+      doc.text(`Date: ${new Date().toLocaleDateString("en-IN")}`, 160, 40);
+
+      const headers = [];
+      for (let c = 0; c < cols; c++) {
+        headers.push(String(evaluateCell(colIndexToLetter(c) + "1") || colIndexToLetter(c)));
+      }
+      const body = [];
+      for (let r = 2; r <= rows; r++) {
+        const rowData = [];
+        let hasData = false;
+        for (let c = 0; c < cols; c++) {
+          const val = evaluateCell(colIndexToLetter(c) + r);
+          const strVal = val === undefined || val === null ? "" : String(val);
+          if (strVal.trim() !== "") hasData = true;
+          rowData.push(strVal);
+        }
+        if (hasData) body.push(rowData);
+      }
+
+      doc.autoTable({
+        startY: 52,
+        head: [headers],
+        body: body,
+        theme: "grid",
+        headStyles: { fillColor: [66, 18, 20], textColor: [212, 175, 55], fontStyle: "bold" },
+        styles: { fontSize: 9, cellPadding: 3 },
+      });
+
+      const billing = getSheetBillingSummary();
+      if (billing.totalAmount > 0 || billing.totalPaid > 0) {
+        let y = doc.lastAutoTable.finalY + 10;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10.5);
+        doc.setTextColor(42, 37, 32);
+        doc.text(`Total Amount: Rs. ${billing.totalAmount.toLocaleString("en-IN")}`, 14, y);
+        if (billing.discountAmount > 0) {
+          y += 6;
+          const dLabel = billing.discountType === "percent" ? `Discount (${billing.discountInput}%):` : `Discount:`;
+          doc.text(`${dLabel} - Rs. ${billing.discountAmount.toLocaleString("en-IN")}`, 14, y);
+          y += 6;
+          doc.setFont("helvetica", "bold");
+          doc.text(`Net Payable: Rs. ${billing.netPayable.toLocaleString("en-IN")}`, 14, y);
+          doc.setFont("helvetica", "normal");
+        }
+        if (billing.payments && billing.payments.length > 0) {
+          y += 8;
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(10);
+          doc.text("Payment History:", 14, y);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(9);
+          billing.payments.forEach((p, idx) => {
+            y += 5;
+            doc.text(`${idx + 1}. ${p.date || "-"}  -  Rs. ${Number(p.amount || 0).toLocaleString("en-IN")}${p.note ? ` (${p.note})` : ""}`, 18, y);
+          });
+        }
+        y += 6;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10);
+        doc.text(`Total Paid: Rs. ${billing.totalPaid.toLocaleString("en-IN")}`, 14, y);
+        y += 8;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.setTextColor(46, 11, 12);
+        doc.text(`Due Amount: Rs. ${billing.due.toLocaleString("en-IN")}`, 14, y);
+      }
+
+      return { doc, fileName: `roma_event_decor_${safeName}.pdf`, client, grandTotal: billing.netPayable };
+    }
+
+    async function sheetSendWhatsApp() {
+      const pdfInfo = buildClientPDF();
+      const client = appState.clients.find(c => c.id === activeClientId);
+
+      if (pdfInfo && navigator.share && navigator.canShare) {
+        try {
+          const pdfBlob = pdfInfo.doc.output("blob");
+          const pdfFile = new File([pdfBlob], pdfInfo.fileName, { type: "application/pdf" });
+          if (navigator.canShare({ files: [pdfFile] })) {
+            await navigator.share({ files: [pdfFile] });
+            showToast("PDF share dialog opened! WhatsApp chunein.");
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      if (pdfInfo) {
+        pdfInfo.doc.save(pdfInfo.fileName);
+        showToast("PDF download ho gaya! WhatsApp chat mein attach karke bhej dein.", "info");
+      }
+
+      let phone = client ? client.phone.replace(/\D/g, "") : "";
+      if (phone.length === 10) phone = "91" + phone;
+      const waUrl = phone ? `https://wa.me/${phone}` : `https://wa.me/`;
+      window.open(waUrl, "_blank", "noopener");
+    }
+
+    // ==================== WORKING DATES ANALYZER ====================
+    function collectWorkingDatesMap() {
+      const map = {};
+      (appState.clients || []).forEach(client => {
+        const sheet = client.sheet;
+        if (!sheet || !sheet.cells) return;
+        const rows = sheet.rows || 10;
+        for (let r = 2; r <= rows; r++) {
+          const rawDate = String(sheet.cells["A" + r] || "").trim();
+          if (!rawDate) continue;
+          const func = String(evaluateCellForSheet(sheet, "B" + r) || "").trim();
+          const product = String(evaluateCellForSheet(sheet, "C" + r) || "").trim();
+          const qty = String(evaluateCellForSheet(sheet, "D" + r) || "").trim();
+          const price = String(evaluateCellForSheet(sheet, "E" + r) || "").trim();
+          const total = String(evaluateCellForSheet(sheet, "F" + r) || "").trim();
+          const remark = String(evaluateCellForSheet(sheet, "G" + r) || "").trim();
+
+          if (!map[rawDate]) map[rawDate] = [];
+          map[rawDate].push({
+            clientId: client.id,
+            clientName: client.name,
+            clientPhone: client.phone,
+            clientAddress: client.address,
+            row: r, func, product, qty, price, total, remark
+          });
+        }
+      });
+      return map;
+    }
+
+    function formatReadableDate(isoDate) {
+      if (!isoDate) return "";
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return isoDate;
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      if (isNaN(d.getTime())) return isoDate;
+      return d.toLocaleDateString("en-IN", { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function getDaysUntil(isoDate) {
+      if (!isoDate) return null;
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return null;
+      const target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      if (isNaN(target.getTime())) return null;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+    }
+
+    function getReminderBadge(daysLeft) {
+      if (daysLeft === 0) return { label: "TODAY", cls: "bg-rose-600 text-white" };
+      if (daysLeft === 1) return { label: "TOMORROW", cls: "bg-amber-500 text-white" };
+      if (daysLeft === 2) return { label: "IN 2 DAYS", cls: "bg-emerald-600 text-white" };
+      return null;
+    }
+
+    function getUpcomingReminders() {
+      const map = collectWorkingDatesMap();
+      const upcoming = [];
+      Object.keys(map).sort().forEach(dateStr => {
+        const daysLeft = getDaysUntil(dateStr);
+        if (daysLeft !== null && daysLeft >= 0 && daysLeft <= 2) {
+          upcoming.push({ dateStr, daysLeft, items: map[dateStr] });
+        }
+      });
+      return upcoming;
+    }
+
+    function checkUpcomingReminders(showAlertToast = false) {
+      const banner = document.getElementById("admin-reminder-banner");
+      const countBadge = document.getElementById("reminder-count-badge");
+      const summaryEl = document.getElementById("reminder-summary-text");
+      if (!banner) return;
+
+      const upcoming = getUpcomingReminders();
+      if (upcoming.length === 0) {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      const first = upcoming[0];
+      if (countBadge) countBadge.textContent = `${upcoming.length} Date${upcoming.length === 1 ? "" : "s"}`;
+
+      const summaryParts = upcoming.map(u => {
+        const when = u.daysLeft === 0 ? "Aaj (Today)" : u.daysLeft === 1 ? "Kal (Tomorrow)" : "2 din baad";
+        const clients = Array.from(new Set(u.items.map(i => i.clientName))).join(", ");
+        return `<strong>${when}</strong> (${formatReadableDate(u.dateStr)}): ${escapeHtml(clients)}`;
+      });
+
+      if (summaryEl) summaryEl.innerHTML = summaryParts.join(" &nbsp;|&nbsp; ");
+      banner.classList.remove("hidden");
+
+      if (showAlertToast) {
+        const when = first.daysLeft === 0 ? "Aaj" : first.daysLeft === 1 ? "Kal" : "2 din baad";
+        showToast(`Reminder: ${when} (${first.dateStr}) ko kaam hai!`, "info");
+      }
+      lucide.createIcons();
+    }
+
+    function openWorkingDatesFromReminder() {
+      const upcoming = getUpcomingReminders();
+      if (upcoming.length > 0) selectedWorkingDate = upcoming[0].dateStr;
+      switchAdminTab("dates");
+    }
+
+    function renderWorkingDatesTab() {
+      const listEl = document.getElementById("working-dates-list");
+      const badgeEl = document.getElementById("working-dates-total-badge");
+      const monthFilter = document.getElementById("working-dates-filter-input")?.value || "";
+      if (!listEl) return;
+
+      const map = collectWorkingDatesMap();
+      // Only show upcoming dates (today and future); past dates auto-hide as days pass
+      let dates = Object.keys(map).sort().filter(d => {
+        const daysLeft = getDaysUntil(d);
+        return daysLeft !== null && daysLeft >= 0;
+      });
+      if (monthFilter) dates = dates.filter(d => d.startsWith(monthFilter));
+
+      if (badgeEl) badgeEl.textContent = `${dates.length} Upcoming Date${dates.length === 1 ? "" : "s"}`;
+
+      if (dates.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-10 px-3 bg-ivory-50 rounded-xl border border-ivory-200 text-xs sm:text-sm text-charcoal-700/80">
+          Koi upcoming working date nahi mili.<br/>Client Manage → Excel Sheet ke <strong>Column A (Date)</strong> mein aaj ya aane wali date add karein.
+        </div>`;
+        selectedWorkingDate = null;
+        renderWorkingDateDetails(null, []);
+        return;
+      }
+
+      if (!selectedWorkingDate || !dates.includes(selectedWorkingDate)) {
+        selectedWorkingDate = dates[0];
+      }
+
+      listEl.innerHTML = dates.map(d => {
+        const items = map[d];
+        const isActive = d === selectedWorkingDate;
+        const uniqueClients = new Set(items.map(i => i.clientId)).size;
+        const daysLeft = getDaysUntil(d);
+        const remBadge = getReminderBadge(daysLeft);
+        return `
+        <button type="button" onclick="selectWorkingDate('${escapeHtml(d)}')"
+          class="w-full text-left p-3 rounded-xl border transition-all flex items-center justify-between gap-2 ${isActive ? 'bg-maroon-900 border-gold-400 text-ivory-50 shadow-sm' : remBadge ? 'bg-amber-50 hover:bg-amber-100 border-amber-300 text-charcoal-900' : 'bg-ivory-50 hover:bg-ivory-100 border-ivory-200 text-charcoal-900'}">
+          <div class="min-w-0">
+            <div class="font-semibold text-sm flex items-center gap-2 flex-wrap">
+              <i data-lucide="calendar" class="w-4 h-4 ${isActive ? 'text-gold-400' : 'text-gold-600'} shrink-0"></i>
+              <span class="truncate">${escapeHtml(formatReadableDate(d))}</span>
+              ${remBadge ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${remBadge.cls}">${remBadge.label}</span>` : ""}
+            </div>
+            <div class="text-[11px] mt-0.5 ${isActive ? 'text-ivory-200/80' : 'text-charcoal-700/80'}">
+              ${d} &bull; ${uniqueClients} Client${uniqueClients === 1 ? "" : "s"}
+            </div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${isActive ? 'bg-gold-500 text-maroon-900' : 'bg-maroon-900/10 text-maroon-900'}">
+            ${items.length} Task${items.length === 1 ? "" : "s"}
+          </span>
+        </button>`;
+      }).join("");
+
+      renderWorkingDateDetails(selectedWorkingDate, map[selectedWorkingDate] || []);
+      lucide.createIcons();
+    }
+
+    function selectWorkingDate(dateStr) {
+      selectedWorkingDate = dateStr;
+      renderWorkingDatesTab();
+    }
+
+    function renderWorkingDateDetails(dateStr, items) {
+      const titleEl = document.getElementById("selected-working-date-title");
+      const totalBadge = document.getElementById("selected-working-date-total");
+      const calBtn = document.getElementById("btn-add-calendar-alarm");
+      const detailsEl = document.getElementById("selected-working-date-details");
+      if (!titleEl || !detailsEl) return;
+
+      if (!dateStr || !items || items.length === 0) {
+        titleEl.textContent = "Koi date select karein";
+        if (totalBadge) totalBadge.classList.add("hidden");
+        if (calBtn) calBtn.classList.add("hidden");
+        detailsEl.innerHTML = `<div class="text-center py-12 text-sm text-charcoal-700/70">
+          Left list se kisi bhi date par click karein to us date ko kya kaam hai yahan show hoga.
+        </div>`;
+        return;
+      }
+
+      if (calBtn) calBtn.classList.remove("hidden");
+      titleEl.textContent = formatReadableDate(dateStr);
+      let dayTotal = 0;
+      items.forEach(it => {
+        const n = parseFloat(it.total);
+        if (!isNaN(n)) dayTotal += n;
+      });
+      if (totalBadge) {
+        if (dayTotal > 0) {
+          totalBadge.textContent = `Day Total: ₹${dayTotal.toLocaleString("en-IN")}`;
+          totalBadge.classList.remove("hidden");
+        } else {
+          totalBadge.classList.add("hidden");
+        }
+      }
+
+      detailsEl.innerHTML = items.map(it => `
+        <div class="rounded-xl border border-ivory-200 bg-ivory-50/70 p-4 hover:border-gold-400/60 transition-colors">
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-2 mb-2.5 border-b border-ivory-200">
+            <div>
+              <h5 class="font-bold text-sm sm:text-base text-maroon-900">${escapeHtml(it.clientName)}</h5>
+              <p class="text-[11px] text-charcoal-700/80">${escapeHtml(it.clientPhone || "")}${it.clientAddress ? ` &bull; ${escapeHtml(it.clientAddress)}` : ""}</p>
+            </div>
+            ${it.func ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-gold-500/15 text-gold-700 border border-gold-400/40">${escapeHtml(it.func)}</span>` : ""}
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="bg-white rounded-lg p-2 border border-ivory-200">
+              <span class="block text-[10px] uppercase text-charcoal-700/70 font-semibold">Product</span>
+              <span class="font-mono font-bold text-charcoal-900">${escapeHtml(it.product || "-")}</span>
+            </div>
+            <div class="bg-white rounded-lg p-2 border border-ivory-200">
+              <span class="block text-[10px] uppercase text-charcoal-700/70 font-semibold">Qty</span>
+              <span class="font-semibold text-charcoal-900">${escapeHtml(it.qty || "-")}</span>
+            </div>
+            <div class="bg-white rounded-lg p-2 border border-ivory-200">
+              <span class="block text-[10px] uppercase text-charcoal-700/70 font-semibold">Price</span>
+              <span class="font-semibold text-charcoal-900">${it.price ? `₹${Number(it.price).toLocaleString("en-IN")}` : "-"}</span>
+            </div>
+            <div class="bg-white rounded-lg p-2 border border-ivory-200">
+              <span class="block text-[10px] uppercase text-charcoal-700/70 font-semibold">Total</span>
+              <span class="font-bold text-emerald-700">${it.total ? `₹${Number(it.total).toLocaleString("en-IN")}` : "-"}</span>
+            </div>
+          </div>
+          ${it.remark ? `<p class="mt-2.5 text-xs text-charcoal-800 bg-white rounded-lg px-3 py-2 border border-ivory-200"><strong class="text-maroon-900">Remark:</strong> ${escapeHtml(it.remark)}</p>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function downloadCalendarReminder(dateStr) {
+      if (!dateStr) return;
+      const map = collectWorkingDatesMap();
+      const items = map[dateStr] || [];
+      if (items.length === 0) return;
+
+      const dParts = dateStr.split("-").map(Number);
+      const workDate = new Date(dParts[0], dParts[1] - 1, dParts[2]);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      const reminderDate = new Date(workDate);
+      reminderDate.setDate(workDate.getDate() - 2);
+      if (reminderDate < today) reminderDate.setTime(today.getTime());
+
+      const endDateObj = new Date(reminderDate);
+      endDateObj.setDate(reminderDate.getDate() + 1);
+
+      const fmtYMD = (d) =>
+        `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+
+      const startDate = fmtYMD(reminderDate);
+      const endDate = fmtYMD(endDateObj);
+
+      const clients = Array.from(new Set(items.map(i => i.clientName))).join(", ");
+      const summary = `Reminder: Roma Event Decor Work on ${formatReadableDate(dateStr)} - ${clients}`;
+      const descLines = [
+        `Actual Working Date: ${formatReadableDate(dateStr)} (${dateStr})`,
+        `------------------------`,
+        ...items.map((it, idx) =>
+          `${idx + 1}. ${it.clientName}${it.clientPhone ? ` (${it.clientPhone})` : ""}${it.func ? ` | ${it.func}` : ""}${it.product ? ` | ${it.product}` : ""}${it.qty ? ` (Qty: ${it.qty})` : ""}${it.remark ? ` | Remark: ${it.remark}` : ""}`
+        )
+      ];
+      const description = descLines.join("\n");
+
+      const gcalUrl =
+        `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+        `&text=${encodeURIComponent(summary)}` +
+        `&dates=${startDate}/${endDate}` +
+        `&details=${encodeURIComponent(description)}`;
+
+      window.open(gcalUrl, "_blank", "noopener");
+      showToast(`Reminder date (${fmtYMD(reminderDate).replace(/(\d{4})(\d{2})(\d{2})/, "$3-$2-$1")}) Google Calendar mein set ho gayi!`);
+    }
+
+    function escapeHtml(text) {
+      return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+      applyBrandLogo();
+      loadState();
+      renderClientFolders();
+      lucide.createIcons();
+    });
+  </script>
+
+  <!-- Google Firebase Cloud Auto-Save & Live Sync -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDLQLTj_1yg3OwrzQ-gXKF0W90Q-yAQdBY",
+      authDomain: "roma-event-decor.firebaseapp.com",
+      projectId: "roma-event-decor",
+      storageBucket: "roma-event-decor.firebasestorage.app",
+      messagingSenderId: "798903256002",
+      appId: "1:798903256002:web:c0f0cb54a95329bbde0c5b"
+    };
+
+    try {
+      const fbApp = initializeApp(firebaseConfig);
+      const db = getFirestore(fbApp);
+      const stateDocRef = doc(db, "roma_event_decor", "main_state");
+      const syncEl = document.getElementById("sync-status");
+
+      // Track local saves so we don't overwrite while typing
+      let isRemoteUpdate = false;
+      const originalSaveState = window.saveState;
+
+      window.saveState = function () {
+        if (typeof originalSaveState === "function") originalSaveState();
+        if (isRemoteUpdate) return;
+        if (syncEl) {
+          syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Saving to Cloud...`;
+        }
+        setDoc(stateDocRef, {
+          stateJson: JSON.stringify(appState),
+          updatedAt: Date.now()
+        }).then(() => {
+          if (syncEl) {
+            syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Cloud Saved`;
+          }
+        }).catch((err) => {
+          console.error("Firebase save error:", err);
+          if (syncEl) {
+            syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Local Only`;
+          }
+        });
+      };
+
+      // Listen for live updates from other devices (phone/laptop)
+      onSnapshot(stateDocRef, (snap) => {
+        if (snap.exists() && snap.data().stateJson) {
+          try {
+            const cloudState = JSON.parse(snap.data().stateJson);
+            if (cloudState && Array.isArray(cloudState.folders) && Array.isArray(cloudState.clients)) {
+              isRemoteUpdate = true;
+              appState = cloudState;
+              if (!appState.nextPhotoIndex) appState.nextPhotoIndex = 1;
+              if (!appState.nextBillIndex) appState.nextBillIndex = 1;
+              if (!appState.sheet) appState.sheet = createDefaultClientSheet();
+              if (appState.clients.length > 0 && !activeClientId) {
+                activeClientId = appState.clients[0].id;
+              }
+              if (typeof originalSaveState === "function") originalSaveState();
+              renderClientFolders();
+              renderAdminFolders();
+              renderClientsTable();
+              renderSpreadsheet();
+              checkUpcomingReminders(false);
+              isRemoteUpdate = false;
+              if (syncEl) {
+                syncEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Cloud Synced`;
+              }
+            }
+          } catch (e) {
+            isRemoteUpdate = false;
+            console.error("Cloud parse error:", e);
+          }
+        }
+      }, (err) => {
+        console.error("Firebase sync error:", err);
+      });
+    } catch (e) {
+      console.error("Firebase init error:", e);
+    }
+  </script>
+</body>
+</html>
